@@ -1,0 +1,207 @@
+---
+permalink: /php-7-new-features-list/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Today google about new enhancement and featured introduced in PHP 7 and found that PHP 7 is really having a lot of new functions and features with it. Here I am listing few of them which i found interesting. 1) The removal of...">
+<title>PHP 7 new features list &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2015</span>
+<h1 class="dh" id="page-title">PHP 7 new features list</h1>
+<p class="dek">Today google about new enhancement and featured introduced in PHP 7 and found that PHP 7 is really having a lot of new functions and features with it. Here I am listing few of them which i found interesting. 1) The removal of...</p>
+<time class="post-date" datetime="2015-10-19">October 19, 2015</time>
+</section>
+<article class="article">
+Today google about new enhancement and featured introduced in PHP 7 and found that PHP 7 is really having a lot of new functions and features with it. Here I am listing few of them which i found interesting.
+
+<p class="p">1)<strong>The removal of ASP tags</strong> (<code>&lt;%</code>) and script tags (<code>&lt;script language=php&gt;</code>) as a means of entering or leaving PHP mode. (https://wiki.php.net/rfc/remove_alternative_php_tags)</p>
+
+The following syntactical elements are removed:
+
+<ul>
+
+	<li class="level1">
+
+<div class="li"><code>&lt;%</code> opening tag</div></li>
+
+	<li class="level1">
+
+<div class="li"><code>&lt;%=</code> opening tag with echo</div></li>
+
+	<li class="level1">
+
+<div class="li"><code>%&gt;</code> closing tag</div></li>
+
+	<li class="level1">
+
+<div class="li"><code>(&lt;script\s+language\s*=\s*(php|"php"|'php')\s*&gt;)i</code> opening tag</div></li>
+
+	<li class="level1">
+
+<div class="li"><code>(&lt;/script&gt;)i</code> closing tag</div></li>
+
+</ul>
+
+2) <strong>Remove deprecated functionality</strong> in PHP 7 (https://wiki.php.net/rfc/removal_of_dead_sapis_and_exts)
+
+The following extensions are deprecated and will be removed in PHP 7.
+
+<ul>
+
+	<li>ext/ereg (since PHP 5.3;)</li>
+
+	<li>ext/mysql (since PHP 5.5; use ext/mysqli or ext/pdo_mysql instead)</li>
+
+</ul>
+
+3) <strong>Remove PHP 4 Constructors</strong> : (https://wiki.php.net/rfc/remove_php4_constructors)
+
+PHP 7 will emit E_DEPRECATED whenever a PHP 4 constructor is defined. When the method name matches the class name, the class is not in a namespace, and a PHP 5 constructor (__construct) is not present then an E_DEPRECATED will be emitted. PHP 8 will stop emitting E_DEPRECATED and the methods will not be recognized as constructors.
+
+4) <strong>Multiple default is now disallowed in switch statement</strong>. (https://wiki.php.net/rfc/switch.default.multiple)
+
+
+
+5) <strong>Combined Comparison (Spaceship) Operator</strong>: (https://wiki.php.net/rfc/combined-comparison-operator)
+
+Add a new operator (expr) &lt;=&gt; (expr), it returns 0 if both operands are equal, 1 if the left is greater, and -1 if the right is greater.
+
+<pre>// Integers
+
+echo 1 &lt;=&gt; 1; // 0
+
+echo 1 &lt;=&gt; 2; // -1
+
+echo 2 &lt;=&gt; 1; // 1
+
+</pre>
+
+6) <strong>Null Coalesce Operator</strong> (https://wiki.php.net/rfc/isset_ternary)
+
+The coalesce, or ??, operator is added, which returns the result of its first operand if it exists and is not NULL, or else its second operand. This means the $_GET['mykey'] ?? "" is completely safe and will not raise an E_NOTICE. Some examples of its use:
+
+<pre>$username = $_GET['user'] ?? 'nobody';
+
+// equivalent to: $username = isset($_GET['user']) ? $_GET['user'] : 'nobody';
+
+</pre>
+
+7) <strong>Anonymous Classes</strong> (https://wiki.php.net/rfc/anonymous_classes)
+
+An anonymous class is a class without a (programmer declared) name. The functionality of the object is no different from that of an object of a named class. They use the existing class syntax, with the name missing:
+
+<pre>/* return an anonymous implementation of a Page for your MVC framework */
+
+return new class($controller) implements Page {
+
+    public function __construct($controller) {
+
+        /* ... */
+
+    }
+
+    /* ... */
+
+};
+
+</pre>
+
+8)<strong> Scalar Type Declarations</strong> (https://wiki.php.net/rfc/scalar_type_hints_v5)
+
+No new reserved words are added. The names int, float, string and bool are recognised and allowed as type declarations, and prohibited from use as class/interface/trait names (including with use and class_alias).
+
+<pre>function add(int $a, int $b)
+
+{
+
+    return $a + $b;
+
+}
+
+
+
+if(add(5.5, 5) === 10) {
+
+    echo "Next step !";
+
+}
+
+</pre>
+
+9)<strong> Return Type Declarations</strong> (https://wiki.php.net/rfc/return_types)
+
+An optional return type declaration to function declarations including closures, functions, generators, and methods.Code which does not declare a return type will continue to work exactly as it currently does.
+
+<pre>// Int is not a valid type declaration
+
+
+
+function answer(): int {
+
+    return 42;
+
+}
+
+answer();
+
+</pre>
+
+Some usefulll links which will tell you more about PHP 7
+
+1) https://wiki.php.net/rfc
+
+2) http://php7-tutorial.com/#1
+
+
+
+
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

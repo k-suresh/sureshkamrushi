@@ -1,0 +1,133 @@
+---
+permalink: /maximum-number-of-columns-per-table-mysql-2/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Maximum we can have 4096 columns per table , but exact limit depends on several factors, listed below: 1) Every table has a maximum row size of 65,535 bytes . This maximum applies to all storage engines, but a given engine...">
+<title>Maximum Number of Columns Per Table - Mysql &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2014</span>
+<h1 class="dh" id="page-title">Maximum Number of Columns Per Table - Mysql</h1>
+<p class="dek">Maximum we can have 4096 columns per table , but exact limit depends on several factors, listed below: 1) Every table has a maximum row size of 65,535 bytes . This maximum applies to all storage engines, but a given engine...</p>
+<time class="post-date" datetime="2014-01-31">January 31, 2014</time>
+</section>
+<article class="article">
+<div dir="ltr" style="text-align: left;">
+
+<div style="border: 0px; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 25px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;">Maximum we can have <b><span style="text-decoration: underline;">4096 columns per table</span></b>, but exact limit depends on several factors, listed below:</div>
+
+<div style="border: 0px; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 25px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;"><span style="background-color: transparent;"><b>1)</b> Every table has a maximum <b><span style="text-decoration: underline;">row size of 65,535 bytes</span></b>. This maximum applies to all storage engines, but a given engine might have additional constraints that result in a lower effective maximum row size.</span></div>
+
+<div style="border: 0px; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 25px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;"><span style="background-color: transparent;">Â  Â  Â  Â The maximum row size constrains the number of columns because the total width of all columns cannot exceed this size. For example,Â </span><code class="literal" style="background-color: transparent; border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">utf8</code><span style="background-color: transparent;">Â characters require up to three bytes per character, so for aÂ </span><code class="literal" style="background-color: transparent; border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">CHAR(255) CHARACTER SET utf8</code><span style="background-color: transparent;">Â column, the server must allocate 255 Ã— 3 = 765 bytes per value. Consequently, a table cannot contain more than 65,535 / 765 = 85 such columns.</span></div>
+
+<div style="border: 0px; font-family: Helvetica, Arial, sans-serif; font-size: 14px; line-height: 25px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;"><span style="background-color: transparent;"><b>2)</b> Each table has an</span><span style="background-color: transparent;">Â </span><code class="filename" style="background-color: transparent; border: 0px; color: #990000; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">.frm</code><span style="background-color: transparent;">Â </span><span style="background-color: transparent;">file that contains the table definition. The server uses the following expression to check some of the table information stored in the file against an upper limit of 64KB:</span></div>
+
+<div class="itemizedlist" style="border: 0px; font-family: Helvetica, Arial, sans-serif; font-size: 15px; line-height: 25px; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">
+
+<pre class="programlisting" style="background-color: #eeeeee; border: 0px; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; line-height: 20px; max-width: 720px; outline: 0px; padding: 2px; text-align: left; vertical-align: baseline;">    if (info_length+(ulong) create_fields.elements*FCOMP+288+
+
+    n_length+int_length+com_length &gt; 65535L || int_count &gt; 255)</pre>
+
+<div style="border: 0px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;">The portion of the information stored in theÂ <code class="filename" style="border: 0px; color: #990000; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">.frm</code>Â file that is checked against the expression cannot grow beyond the 64KB limit, so if the table definition reaches this size, no more columns can be added.</div>
+
+<div style="border: 0px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;">The relevant factors in the expression are:</div>
+
+<div style="border: 0px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;"></div>
+
+<ol style="text-align: left;">
+
+	<li><code class="literal" style="background-color: transparent; border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">info_length</code><span style="background-color: transparent; font-size: 14px;">Â is space needed for â€œ</span><span class="quote" style="background-color: transparent; border: 0px; font-family: inherit; font-size: inherit; font-style: inherit; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline; width: auto;">screens.</span><span style="background-color: transparent; font-size: 14px;">â€? This is related to MySQL's Unireg heritage.</span></li>
+
+	<li><code class="literal" style="background-color: transparent; border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">create_fields.elements</code><span style="background-color: transparent; font-size: 14px;">Â is the number of columns.</span></li>
+
+	<li><code class="literal" style="background-color: transparent; border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">FCOMP</code><span style="background-color: transparent; font-size: 14px;">Â is 17.</span></li>
+
+	<li><code class="literal" style="background-color: transparent; border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">n_length</code><span style="background-color: transparent; font-size: 14px;">Â is the total length of all column names, including one byte per name as a separator.</span></li>
+
+	<li><code class="literal" style="background-color: transparent; border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">int_length</code><span style="background-color: transparent; font-size: 14px;">Â is related to the list of values forÂ </span><a style="background-color: transparent; border: 0px; color: #015a84; font-size: 14px; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;" title="10.4.4.Â The ENUM Type" href="http://dev.mysql.com/doc/refman/4.1/en/enum.html" target="_blank" rel="noopener noreferrer"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">ENUM</code></a><span style="background-color: transparent; font-size: 14px;">Â andÂ </span><a style="background-color: transparent; border: 0px; color: #015a84; font-size: 14px; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;" title="10.4.5.Â The SET Type" href="http://dev.mysql.com/doc/refman/4.1/en/set.html" target="_blank" rel="noopener noreferrer"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">SET</code></a><span style="background-color: transparent; font-size: 14px;">Â columns.</span></li>
+
+	<li><code class="literal" style="background-color: transparent; border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">com_length</code><span style="background-color: transparent; font-size: 14px;">Â is the total length of column and table comments.</span></li>
+
+</ol>
+
+<div style="border: 0px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;"><span style="background-color: transparent; font-size: 14px;">Thus, using long column names can reduce the maximum number of columns, as can the inclusion ofÂ </span><a style="background-color: transparent; border: 0px; color: #015a84; font-size: 14px; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;" title="10.4.4.Â The ENUM Type" href="http://dev.mysql.com/doc/refman/4.1/en/enum.html" target="_blank" rel="noopener noreferrer"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">ENUM</code></a><span style="background-color: transparent; font-size: 14px;">Â orÂ </span><a style="background-color: transparent; border: 0px; color: #015a84; font-size: 14px; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;" title="10.4.5.Â The SET Type" href="http://dev.mysql.com/doc/refman/4.1/en/set.html" target="_blank" rel="noopener noreferrer"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">SET</code></a><span style="background-color: transparent; font-size: 14px;">columns, or use of column or table comments.</span></div>
+
+<div style="border: 0px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;"></div>
+
+<div style="border: 0px; font-size: 14px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;">3) Individual storage engines might impose additional restrictions that limit table column count. Examples:</div>
+
+<div class="itemizedlist" style="border: 0px; line-height: 16px; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">
+
+<ul style="background-color: transparent; border: 0px; list-style: url('http://dev.mysql.com/common/themes/sakila/list-disc-blue.png'); margin: 0px 4px 8px 16px; outline: 0px; padding: 0px; vertical-align: baseline;">
+
+	<li style="background-color: transparent; border: 0px; font-size: 14px; list-style: square outside none; margin: 0px 0px 5px; outline: 0px; padding: 0px; vertical-align: middle;">
+
+<div style="background-color: transparent; border: 0px; line-height: 25px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">InnoDB</code>Â permits no more than 1000 columns.</div></li>
+
+	<li style="background-color: transparent; border: 0px; font-size: 14px; list-style: square outside none; margin: 0px 0px 5px; outline: 0px; padding: 0px; vertical-align: middle;">
+
+<div style="background-color: transparent; border: 0px; line-height: 25px; margin-bottom: 10px; max-width: 720px; outline: 0px; padding: 0px; vertical-align: baseline;"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">InnoDB</code>Â restricts row size to something less than half a database page (approximately 8000 bytes), not including<a style="background-color: transparent; border: 0px; color: #015a84; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;" title="10.4.2.Â The BINARY and         VARBINARY Types" href="http://dev.mysql.com/doc/refman/4.1/en/binary-varbinary.html" target="_blank" rel="noopener noreferrer"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">VARBINARY</code></a>,Â <a style="background-color: transparent; border: 0px; color: #015a84; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;" title="10.4.1.Â The CHAR and         VARCHAR Types" href="http://dev.mysql.com/doc/refman/4.1/en/char.html" target="_blank" rel="noopener noreferrer"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">VARCHAR</code></a>,Â <a style="background-color: transparent; border: 0px; color: #015a84; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;" title="10.4.3.Â The BLOB and         TEXT Types" href="http://dev.mysql.com/doc/refman/4.1/en/blob.html" target="_blank" rel="noopener noreferrer"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">BLOB</code></a>, orÂ <a style="background-color: transparent; border: 0px; color: #015a84; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;" title="10.4.3.Â The BLOB and         TEXT Types" href="http://dev.mysql.com/doc/refman/4.1/en/blob.html" target="_blank" rel="noopener noreferrer"><code class="literal" style="border: 0px; color: #026789; font-family: 'Courier New', Courier, fixed, monospace; font-size: 13px; font-weight: bold; margin: 0px; outline: 0px; padding: 0px; vertical-align: baseline;">TEXT</code></a>Â columns.</div></li>
+
+</ul>
+
+For more information: <a title="Mysql Limit" href="http://dev.mysql.com/doc/refman/4.1/en/limits.html" target="_blank" rel="noopener noreferrer">MySql</a>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

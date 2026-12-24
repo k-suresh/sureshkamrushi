@@ -1,0 +1,110 @@
+---
+permalink: /sql-server-identity-columns-jump-by-1000/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn why SQL Server IDENTITY values can jump after a restart and how to disable identity caching for a database with IDENTITY_CACHE = OFF.">
+<title>Why SQL Server IDENTITY Columns Jump by 1,000 (And How to Fix It)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article h2{margin:42px 0 12px;font-size:32px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article ol,.article ul{padding-left:26px;color:#3A3560}
+.article li{margin:8px 0}
+.code{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.callout{margin:24px 0;padding:20px 24px;border-radius:16px;background:#DDF3EF;color:#1B1340}
+.callout p{margin:0}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}.article h2{font-size:28px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/">Home</a>
+<a class="btn primary" href="/about" aria-current="page">About</a>
+</nav>
+</header>
+
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">Practical guide · SQL Server</span>
+<h1 class="dh" id="page-title">Why SQL Server IDENTITY Columns Jump by 1,000 (And How to Fix It)</h1>
+<p class="dek">Understand why identity values can skip after a SQL Server restart or failover, how to turn off identity caching for one database, and what the setting does—and does not—guarantee.</p>
+<time class="post-date" datetime="2025-09-25">September 25, 2025</time>
+</section>
+
+<article class="article">
+<p>If an auto-incrementing SQL Server ID suddenly jumps from 105 to 1001 after a restart or failover, it can look like data corruption. In many cases, the gap is caused by identity caching: SQL Server reserves identity values in memory to make inserts faster, then loses unused cached values if the service stops unexpectedly.</p>
+
+<h2 class="dh">Why does the 1,000-value jump happen?</h2>
+<p>Rather than persist every generated identity value individually, SQL Server caches a range in memory. The usual cache size is 1,000 values for an <code>INT</code> identity and 10,000 for a <code>BIGINT</code> identity. If SQL Server crashes, loses power, is forcibly shut down, or fails over, unused values in that range can be discarded. The next insert may then start at the next range, leaving a gap.</p>
+<p>This behavior is a performance feature, not evidence that rows were inserted or that existing data was corrupted.</p>
+
+<h2 class="dh">Disable identity caching for one database</h2>
+<p>SQL Server 2017 and Azure SQL Database support a database-scoped setting. Run the following in the target database; replace <code>YourDatabaseName</code> with your database's name:</p>
+<pre class="code"><code>USE [YourDatabaseName];
+GO
+
+ALTER DATABASE SCOPED CONFIGURATION SET IDENTITY_CACHE = OFF;
+GO</code></pre>
+<p>You need <code>ALTER ANY DATABASE SCOPED CONFIGURATION</code> permission or <code>db_owner</code> access. This setting applies to that database rather than changing identity caching for the whole SQL Server instance.</p>
+
+<h2 class="dh">Verify the setting</h2>
+<p>Check the database-scoped configuration to confirm its current value:</p>
+<pre class="code"><code>USE [YourDatabaseName];
+GO
+
+SELECT name, value, value_for_secondary
+FROM sys.database_scoped_configurations
+WHERE name = 'IDENTITY_CACHE';</code></pre>
+<ul>
+<li><code>1</code> means identity caching is on (the default).</li>
+<li><code>0</code> means identity caching is off.</li>
+</ul>
+<p>For SQL Server 2012, 2014, or 2016, this database-scoped option is unavailable. Trace Flag 272 can disable identity caching at the instance level; configure it as a SQL Server startup parameter and review the instance-wide performance impact before applying it.</p>
+
+<h2 class="dh">What changes when caching is off?</h2>
+<ol>
+<li><strong>Fewer restart-related jumps:</strong> Disabling the cache prevents the large gaps caused by losing a cached range on restart or failover. If a batch was already cached when you changed the setting, one final jump may still occur before the new setting fully takes effect.</li>
+<li><strong>Some insert overhead:</strong> SQL Server must log identity values more frequently instead of caching a range. This may be unnoticeable for typical workloads, but high-volume concurrent inserts should be benchmarked because additional logging can contribute to <code>WRITELOG</code> contention.</li>
+<li><strong>Online, database-level configuration:</strong> The setting can be changed while users are connected and is stored with the database, so it travels with backups, restores, and failovers.</li>
+</ol>
+
+<h2 class="dh">IDENTITY values are not guaranteed to be gapless</h2>
+<p>Turning off identity caching addresses gaps caused by restarting or failing over SQL Server. Identity values can still have gaps when an insert fails, a transaction rolls back, or a row is deleted. Do not use an <code>IDENTITY</code> column when a business process requires strictly consecutive numbers.</p>
+<div class="callout"><p><strong>For gapless display numbering:</strong> Generate row numbers when reading the data—for example, with <code>ROW_NUMBER() OVER (ORDER BY CreatedDate)</code>—instead of treating identity values as a gapless sequence. For invoices or audit receipts, use a numbering design that explicitly handles the business and transactional requirements.</p></div>
+</article>
+
+<footer class="footer">© 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+---
+permalink: /finding-nearest-location-using-latitude-longitude/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Here I am explaining how you can find nearest latitude and longitude with user entered latitude and longitude. Here i am trying to search all nearby places by providing user location and distance from it. We can get the user...">
+<title>Finding nearest location using latitude and longitude. &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2015</span>
+<h1 class="dh" id="page-title">Finding nearest location using latitude and longitude.</h1>
+<p class="dek">Here I am explaining how you can find nearest latitude and longitude with user entered latitude and longitude. Here i am trying to search all nearby places by providing user location and distance from it. We can get the user...</p>
+<time class="post-date" datetime="2015-08-12">August 12, 2015</time>
+</section>
+<article class="article">
+Here I am explaining how you can find nearest latitude and longitude with user entered latitude and longitude.
+
+
+
+Here i am trying to search all nearby places by providing user location and distance from it. We can get the user location using my earlier article "<a href="http://sforsuresh.in/finding-nearest-location-using-latitude-longitude/" target="_blank" rel="noopener noreferrer">How to get location on google Map</a>".
+
+
+
+Let create the a table which hold the all the places in the city.
+
+<pre>CREATE TABLE `destination` (
+
+  `id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY ,
+
+  `place_name` VARCHAR( 100 ) NOT NULL ,
+
+  `address` VARCHAR( 250 ) NOT NULL ,
+
+  `city` VARCHAR( 50 ) NOT NULL ,
+
+  `lat` FLOAT( 10, 6 ) NOT NULL ,
+
+  `lng` FLOAT( 10, 6 ) NOT NULL
+
+) ENGINE = MYISAM;
+
+</pre>
+
+Now we will dump some data to be search.
+
+<pre>INSERT INTO  `destination` (`place_name`,`address`,`city` ,`lat` ,`lng`)
+
+VALUES  ('Golconda Fort',  'Golconda Fort',  'Hyderabad',  '17.379064',  '78.403341'),
+
+        ('NTR Gardens',  'NTR Marg, Central Secretariat, Khairatabad, Hyderabad, Telangana 500004, India',  'Hyderabad',  '17.412616',  '78.468784'),
+
+        ('Lumbini Park',  'Opposite Secretariat New Gate, Khairatabad, Hyderabad, Andhra Pradesh 500004, India',  'Hyderabad',  '17.412616',  '78.468784'),
+
+        ('Birla Mandir',  'Hill Fort Road, Hyderabad, Telangana 500004, India',  'Hyderabad',  '17.405459',  '78.469430'),
+
+        ('Prasads',  'NTR Gardens, LIC Division P.O., Hyderabad, Telangana 500063, India',  'Hyderabad',  '17.412850',  '78.465884');
+
+</pre>
+
+Now if you want to search for nearby places of user latitude and longitude i.e. 17.4349893 and 78.2342 respectively, just run the below query:
+
+<pre>SELECT  ( 3959 * acos( cos( radians(17.414478) ) * cos( radians( lat ) ) * cos( radians( lng ) - radians(78.466646) ) + sin( radians(17.414478) ) * sin( radians( lat ) ) ) ) AS distance FROM destination HAVING distance &lt; 5 ORDER BY distance LIMIT 0 , 20;
+
+</pre>
+
+Query will get first 20 nearest places within 5 miles of given latitude and longitude.
+
+
+
+Original Article: https://developers.google.com/maps/articles/phpsqlsearch_v3?csw=1
+
+
+
+For more information on latitude and longitude.
+
+
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

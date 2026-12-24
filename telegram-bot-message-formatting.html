@@ -1,0 +1,135 @@
+---
+permalink: /telegram-bot-message-formatting/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Telegram Bot API supports basic formatting for messages. You can use bold, italic, underlined and strikethrough text, as well as inline links and pre-formatted code in your bots&#x27; messages. You can use either markdown-style...">
+<title>Telegram Bot message formatting &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2021</span>
+<h1 class="dh" id="page-title">Telegram Bot message formatting</h1>
+<p class="dek">The Telegram Bot API supports basic formatting for messages. You can use bold, italic, underlined and strikethrough text, as well as inline links and pre-formatted code in your bots&#x27; messages. You can use either markdown-style...</p>
+<time class="post-date" datetime="2021-02-23">February 23, 2021</time>
+</section>
+<article class="article">
+<p>The Telegram Bot API supports basic formatting for messages. You can use bold, italic, underlined and strikethrough text, as well as inline links and pre-formatted code in your bots' messages.</p>
+
+<p>You can use either <strong>markdown-style</strong> or <strong>HTML-style</strong> formatting.</p>
+
+<p><strong>Markdown-style</strong>:</p>
+
+<p>To use this mode, pass <em>MarkdownV2</em> in the <em>parse_mode</em> field.</p>
+
+<pre class="language-markup"><code>https://api.telegram.org/bot1328912345:BBCCDDExVAKD2GOEA1mXWfXfhQ_z8Y6rRh8/sendmessage?chat_id=12345678&amp;amp;text=Sample message&amp;amp;parse_mode=MarkdownV2)</code></pre>
+
+<p>Use the following syntax in your message:</p>
+
+<pre class="language-markup"><code>*bold \*text*
+
+_italic \*text_
+
+__underline__
+
+~strikethrough~
+
+*bold _italic bold ~italic bold strikethrough~ __underline italic bold___ bold*
+
+[inline URL](http://www.example.com/)
+
+[inline mention of a user](tg://user?id=123456789)
+
+`inline fixed-width code`
+
+```
+
+pre-formatted fixed-width code block
+
+```
+
+```python
+
+pre-formatted fixed-width code block written in the Python programming language
+
+```</code></pre>
+
+<p><strong>HTML-style</strong>:</p>
+
+<p>To use this mode, pass <em>HTML</em> in the <em>parse_mode</em> field like example below:</p>
+
+<pre class="language-markup"><code>https://api.telegram.org/bot1328912345:BBCCDDExVAKD2GOEA1mXWfXfhQ_z8Y6rRh8/sendmessage?chat_id=12345678&amp;amp;text=Sample message&amp;amp;parse_mode=html)</code></pre>
+
+<p>&nbsp;</p>
+
+<p>The following tags are currently supported:</p>
+
+<pre class="language-markup"><code>b&gt;bold&lt;/b&gt;, &lt;strong&gt;bold&lt;/strong&gt;
+
+&lt;i&gt;italic&lt;/i&gt;, &lt;em&gt;italic&lt;/em&gt;
+
+&lt;u&gt;underline&lt;/u&gt;, &lt;ins&gt;underline&lt;/ins&gt;
+
+&lt;s&gt;strikethrough&lt;/s&gt;, &lt;strike&gt;strikethrough&lt;/strike&gt;, &lt;del&gt;strikethrough&lt;/del&gt;
+
+&lt;b&gt;bold &lt;i&gt;italic bold &lt;s&gt;italic bold strikethrough&lt;/s&gt; &lt;u&gt;underline italic bold&lt;/u&gt;&lt;/i&gt; bold&lt;/b&gt;
+
+&lt;a href="http://www.example.com/"&gt;inline URL&lt;/a&gt;
+
+&lt;a href="tg://user?id=123456789"&gt;inline mention of a user&lt;/a&gt;
+
+&lt;code&gt;inline fixed-width code&lt;/code&gt;
+
+&lt;pre&gt;pre-formatted fixed-width code block&lt;/pre&gt;
+
+&lt;pre&gt;&lt;code class="language-python"&gt;pre-formatted fixed-width code block written in the Python programming language&lt;/code&gt;&lt;/pre&gt;</code></pre>
+
+<p>Source : https://core.telegram.org/bots/api#formatting-options</p>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

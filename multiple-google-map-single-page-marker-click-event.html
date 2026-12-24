@@ -1,0 +1,175 @@
+---
+permalink: /multiple-google-map-single-page-marker-click-event/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sharing below how we can create multiple google map in a single html page with marker and click event. I have added click event to show more detail about the marker like description, but we can also add different functionality...">
+<title>Multiple Google Map on single page with marker and click event &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2016</span>
+<h1 class="dh" id="page-title">Multiple Google Map on single page with marker and click event</h1>
+<p class="dek">Sharing below how we can create multiple google map in a single html page with marker and click event. I have added click event to show more detail about the marker like description, but we can also add different functionality...</p>
+<time class="post-date" datetime="2016-04-22">April 22, 2016</time>
+</section>
+<article class="article">
+<p>Sharing below how we can create multiple google map in a single html page with marker and click event. I have added click event to show more detail about the marker like description, but we can also add different functionality like navigating to different page or zoom in or zoom out etc,. Just copy and past the below code and save the file as "index.html" and open the page in browser you will see two different map with different marker and descriptions.</p>
+
+<pre>&lt;html&gt;
+
+ &lt;head&gt;
+
+ &lt;title&gt;Google Maps API&lt;/title&gt;
+
+ &lt;script type="text/javascript" src="http://maps.google.com/maps/api/js?key=YOUR_API_KEY&amp;callback=initMap"&gt;
+
+ &lt;/script&gt;
+
+ &lt;script type="text/javascript"&gt;
+
+ function initialize() {
+
+   var latlngNgp = new google.maps.LatLng(21.1458, 79.0882);
+
+   var latlngHyd = new google.maps.LatLng(17.3850, 78.4867);
+
+   var desNgp = "Nagpur is the second capital and the third largest city of the Indian state of Maharashtra after Mumbai and Pune. It is the 13th largest urban agglomeration in India and the largest city in Vidarbha Region.";
+
+   var desHyd = "Hyderabad is the capital of southern India's Telangana state. A major center for the technology industries.";
+
+   var ngpOptions = {
+
+       zoom: 15,
+
+       center: latlngNgp,
+
+       mapTypeId: google.maps.MapTypeId.ROADMAP
+
+   };
+
+   var hydOptions = {
+
+       zoom: 15,
+
+       center: latlngHyd,
+
+       mapTypeId: google.maps.MapTypeId.SATELLITE
+
+    };
+
+   var mapNgp = new google.maps.Map(document.getElementById("nagpur"), ngpOptions);
+
+   var mapHyd = new google.maps.Map(document.getElementById("hyderabad"), hydOptions);
+
+   <strong>//Adding market to map</strong>
+
+   var markerNgp = new google.maps.Marker( {
+
+                      position: latlngNgp,
+
+                      map: mapNgp,
+
+                      title: "Nagpur"
+
+                   });
+
+   var markerHyd = new google.maps.Marker( {
+
+                      position: latlngHyd,
+
+                      map: mapHyd,
+
+                      title: "Hyderabad"
+
+                   });
+
+   var infoWindow = new google.maps.InfoWindow();
+
+
+
+  <strong>//Adding click event to marker.</strong>
+
+   markerNgp.addListener('click', function() {
+
+      infoWindow.setContent(desNgp);
+
+      infoWindow.open(mapNgp, markerNgp);
+
+   });
+
+   markerHyd.addListener('click', function() {
+
+      infoWindow.setContent(desHyd);
+
+      infoWindow.open(mapHyd, markerHyd);
+
+   });
+
+ }
+
+ &lt;/script&gt;
+
+ &lt;/head&gt;
+
+ &lt;body onload="initialize()"&gt;
+
+ &lt;div id="nagpur" style="margin:10px;width:510px; height:420px; float: left"&gt;&lt;/div&gt;
+
+ &lt;div id="hyderabad" style="margin:10px;width:510px; height:420px"&gt;&lt;/div&gt;
+
+ &lt;/body&gt;
+
+&lt;/html
+
+</pre>
+
+<p>Documentation link : <a title="Google Map Documentation" href="https://developers.google.com/maps/documentation/javascript/examples/" target="_blank" rel="noopener noreferrer">Google Map</a> </p>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,85 @@
+---
+permalink: /generating-erd-using-phpmyadmin-4/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Today I need to generate ERD for my Database. If you search on net you will get number of people suggest Workbench for it but as i am using PHPMyAdmin as an GUI for my Mysql database I just don&#x27;t want to install workbench only...">
+<title>Generating ERD using PHPMyAdmin 4.9 &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2021</span>
+<h1 class="dh" id="page-title">Generating ERD using PHPMyAdmin 4.9</h1>
+<p class="dek">Today I need to generate ERD for my Database. If you search on net you will get number of people suggest Workbench for it but as i am using PHPMyAdmin as an GUI for my Mysql database I just don&#x27;t want to install workbench only...</p>
+<time class="post-date" datetime="2021-01-25">January 25, 2021</time>
+</section>
+<article class="article">
+<p>Today I need to generate <a href="https://en.wikipedia.org/wiki/Entity%E2%80%93relationship_model" target="_blank" rel="noopener noreferrer">ERD </a>for my Database. If you search on net you will get number of people suggest <a href="https://www.mysql.com/products/workbench/" target="_blank" rel="noopener noreferrer">Workbench</a> for it but as i am using <a href="https://www.phpmyadmin.net/" target="_blank" rel="noopener noreferrer">PHPMyAdmin</a> as an GUI for my Mysql database I just don't want to install workbench only for generating ERD. And above all when PHPMyAdmin support it (from 3.4 version) than what more I need.</p>
+
+<p>So here I am sharing few steps to generate ERD from PHPMyAdmin: Go to your <a href="https://www.phpmyadmin.net/" target="_blank" rel="noopener noreferrer">PHPMyAdmin </a>setup, usually it is "http://localhost/phpmyadmin" in your local machine.</p>
+
+<p><strong>1</strong>) Select the database for which you want to generate.</p>
+
+<p><span style="line-height: 1.5em;"><strong>2</strong>) Select "Designer" from top menu to generate ERD.</span></p>
+
+<p><span style="line-height: 1.5em;"><strong>3</strong>) There is "Table list" on left side of the pane. Using this you can additional connections between the tables using "create relationship".</span><span style="line-height: 1.5em;">&nbsp;</span></p>
+
+<p><span style="line-height: 1.5em;">&nbsp;&nbsp; <img src="../uploads/PHPMyAdmin_ERD_save_menu.png" alt="" width="296" height="681" /></span></p>
+
+<p><span style="line-height: 1.5em; text-align: justify;"><strong>4</strong>) Once you are done with ERD creation, click on "<strong>Export Schema</strong>" icon from left menu. It will give a popup to save it as PDF. It also provide option as "Dia", "SVG" and "EPS". You also can set orientation and paper size etc.,</span><br /><img class="size-medium wp-image-587 aligncenter" src="../uploads/PHPMyAdmin_ERD_save_option.png" alt="Import_ExportcoordinatesforPDFschema" width="350" height="335" /></p>
+
+<p><span style="line-height: 1.5em;"><strong>5</strong>) Than Click on "<strong>Go</strong>" button at the bottom of popup, it will generate the PDF with database name as PDF file name.<br /></span></p>
+
+<p><strong>My PHPMyAdmin version</strong>: 4.9.2</p>
+
+<p><strong>My MySql Version</strong>: 8.4</p>
+
+<p>That all!!! Its very easy and simple</p>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

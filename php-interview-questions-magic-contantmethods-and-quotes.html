@@ -1,0 +1,293 @@
+---
+permalink: /php-interview-questions-magic-contantmethods-and-quotes/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="What is Magic Constant? PHP provides a large number of predefined constants to any script which it runs.There are seven magical constants that change depending on where they are used. For example, the value of __LINE__ depends...">
+<title>PHP Interview Questions - Magic Contant,Methods and Quotes &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2013</span>
+<h1 class="dh" id="page-title">PHP Interview Questions - Magic Contant,Methods and Quotes</h1>
+<p class="dek">What is Magic Constant? PHP provides a large number of predefined constants to any script which it runs.There are seven magical constants that change depending on where they are used. For example, the value of __LINE__ depends...</p>
+<time class="post-date" datetime="2013-08-09">August 09, 2013</time>
+</section>
+<article class="article">
+<div dir="ltr" style="text-align: left;">
+
+<div class="MsoNormal"><strong><span style="color: maroon; font-family: Verdana, sans-serif; font-size: 10pt;"> What is Magic Constant?</span></strong></div>
+
+<div class="MsoNormal" style="text-align: justify;"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">PHP provides a large number of predefined constants to any script which it runs.There are seven magical constants that change depending on where they are used. For example, the value of __LINE__ depends on the line that it's used on in your script. These special constants are case-insensitive and are as follows:</span></div>
+
+<div class="MsoNormal" style="text-align: justify;">&nbsp;</div>
+
+<table class="MsoNormalTable" style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; mso-border-insideh: .75pt solid windowtext; mso-border-insidev: .75pt solid windowtext; mso-cellspacing: 1.5pt; mso-yfti-tbllook: 1184;" border="1" cellpadding="0">
+
+<thead>
+
+<tr>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: center;" align="center"><strong>Name</strong></div>
+
+</td>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: center;" align="center"><strong>Description</strong></div>
+
+</td>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal"><strong><span style="font-family: 'Courier New'; font-size: 10pt;">__LINE__</span></strong></div>
+
+</td>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: justify;"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">The current line number of the file. </span></div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal"><strong><span style="font-family: 'Courier New'; font-size: 10pt;">__FILE__</span></strong></div>
+
+</td>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: justify;"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">The full path and filename of the file. If used inside an include, the name of the included file is returned. Since PHP 4.0.2, __FILE__ always contains an absolute path with symlinks resolved whereas in older versions it contained relative path under some circumstances. </span></div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal"><strong><span style="font-family: 'Courier New'; font-size: 10pt;">__DIR__</span></strong></div>
+
+</td>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: justify;"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">The directory of the file. If used inside an include, the directory of the included file is returned. This is equivalent to dirname(__FILE__). This directory name does not have a trailing slash unless it is the root directory. (Added in PHP 5.3.0.) </span></div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal"><strong><span style="font-family: 'Courier New'; font-size: 10pt;">__FUNCTION__</span></strong></div>
+
+</td>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: justify;"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">The function name. (Added in PHP 4.3.0) As of PHP 5 this constant returns the function name as it was declared (case-sensitive). In PHP 4 its value is always lowercased. </span></div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal"><strong><span style="font-family: 'Courier New'; font-size: 10pt;">__CLASS__</span></strong></div>
+
+</td>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: justify;"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">The class name. (Added in PHP 4.3.0) As of PHP 5 this constant returns the class name as it was declared (case-sensitive). In PHP 4 its value is always lowercased. </span></div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal"><strong><span style="font-family: 'Courier New'; font-size: 10pt;">__METHOD__</span></strong></div>
+
+</td>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: justify;"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">The class method name. (Added in PHP 5.0.0) The method name is returned as it was declared (case-sensitive). </span></div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal"><strong><span style="font-family: 'Courier New'; font-size: 10pt;">__NAMESPACE__</span></strong></div>
+
+</td>
+
+<td style="border: solid windowtext 1.0pt; mso-border-alt: solid windowtext .75pt; padding: .75pt .75pt .75pt .75pt;">
+
+<div class="MsoNormal" style="text-align: justify;"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">The name of the current namespace (case-sensitive). This constant is defined in compile-time (Added in PHP 5.3.0). </span></div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+&nbsp;
+
+<div class="MsoNormal" style="text-align: justify;">&nbsp;</div>
+
+<div class="MsoNormal"><strong><span style="color: maroon; font-family: Verdana, sans-serif; font-size: 10pt;"> What is Magic Methods?</span></strong></div>
+
+<div class="MsoNormal"><span style="font-family: Verdana, sans-serif; font-size: 10pt;"> The function names __construct(), __destruct(), __call(), __callStatic(), __get(), __set(), __isset(), __unset(), __sleep(), __wakeup(), __toString(), __invoke(), __set_state() and __clone() are magical in PHP classes. You cannot have functions with these names in any of your classes unless you want the magic functionality associated with them.</span></div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal"><strong><span style="color: maroon; font-family: Verdana, sans-serif; font-size: 10pt;"> What is Magic Quotes?</span></strong></div>
+
+<div class="MsoNormal"><span style="font-family: Verdana, sans-serif; font-size: 10pt;"> This feature has been <strong><em><span style="color: red;">DEPRECATED</span></em></strong> as of PHP 5.3.0. Relying on this feature is highly discouraged.</span><span style="font-family: Verdana, sans-serif; font-size: 10pt;">When <strong>ON</strong>, all ' (single-quote), " (double quote), \ (backslash) and NULL characters are escaped with a backslash automatically. This is identical to what <span style="color: windowtext; text-decoration: none;">addslashes()</span>does.</span></div>
+
+<div class="MsoNormal"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">There are three magic quote directives: </span></div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal"><strong><span style="font-family: Verdana, sans-serif; font-size: 10pt;">magic_quotes_gpc</span></strong><span style="font-family: Verdana, sans-serif; font-size: 10pt;"> Affects HTTP Request data (GET, POST, and COOKIE). Cannot be set at runtime, and defaults to on in PHP. See also get_magic_quotes_gpc(). </span></div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal"><strong><span style="font-family: Verdana, sans-serif; font-size: 10pt;">magic_quotes_runtime</span></strong><span style="font-family: Verdana, sans-serif; font-size: 10pt;"> If enabled, most functions that return data from an external source, including databases and text files, will have quotes escaped with a backslash. Can be set at runtime, and defaults to off in PHP. See also set_magic_quotes_runtime() and get_magic_quotes_runtime(). </span></div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal"><strong><span style="font-family: Verdana, sans-serif; font-size: 10pt;">magic_quotes_sybase</span></strong><span style="font-family: Verdana, sans-serif; font-size: 10pt;"> If enabled, a single-quote is escaped with a single-quote instead of a backslash. If on, it completely overrides magic_quotes_gpc. Having both directives enabled means only single quotes are escaped as ''. Double quotes, backslashes and NULL's will remain untouched and unescaped. See also ini_get() for retrieving its value.</span></div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal"><strong><span style="color: maroon; font-family: Verdana, sans-serif; font-size: 10pt;"> What is register global?</span></strong></div>
+
+<div class="MsoNormal"><span style="font-family: Verdana, sans-serif; font-size: 10pt;"> This feature has been</span><span style="font-size: 10pt;"> <strong><em><span style="color: red;">DEPRECATED</span></em></strong> </span><span style="font-family: Verdana, sans-serif; font-size: 10pt;">as of PHP 5.3.0. Relying on this feature is highly discouraged.</span></div>
+
+A common security problem with PHP is the <code><span style="background-attachment: initial; background-clip: initial; background-color: #f9f9f9; background-image: initial; background-origin: initial; font-size: 10pt;">register_globals</span></code><span style="font-family: Arial, sans-serif; font-size: 10pt;">setting in PHP's configuration file (</span><code><span style="background-attachment: initial; background-clip: initial; background-color: #f9f9f9; background-image: initial; background-origin: initial; font-size: 10pt;">php.ini</span></code><span style="font-family: Arial, sans-serif; font-size: 10pt;">). This setting (which can be either <strong>On</strong> or <strong>Off</strong>) tells whether or not to register the contents of the EGPCS (Environment, GET, POST, Cookie, Server) variables as global variables. For example, if </span><code><span style="background-attachment: initial; background-clip: initial; background-color: #f9f9f9; background-image: initial; background-origin: initial; font-size: 10pt;">register_globals</span></code><span style="font-family: Arial, sans-serif; font-size: 10pt;">is on, the url </span><code><span style="background-attachment: initial; background-clip: initial; background-color: #f9f9f9; background-image: initial; background-origin: initial; font-size: 10pt;">http://www.example.com/test.php?id=3</span></code><span style="font-family: Arial, sans-serif; font-size: 10pt;">will declare </span><code><span style="background-attachment: initial; background-clip: initial; background-color: #f9f9f9; background-image: initial; background-origin: initial; font-size: 10pt;">$id</span></code><span style="font-family: Arial, sans-serif; font-size: 10pt;">as a <span style="color: #a55858;">global variable</span> with no code required. Similarly, </span><code><span style="background-attachment: initial; background-clip: initial; background-color: #f9f9f9; background-image: initial; background-origin: initial; font-size: 10pt;">$DOCUMENT_ROOT</span></code><span style="font-family: Arial, sans-serif; font-size: 10pt;">would also be defined, since it is part of the </span><code><span style="background-attachment: initial; background-clip: initial; background-color: #f9f9f9; background-image: initial; background-origin: initial; font-size: 10pt;">$_SERVER</span></code><span style="font-family: Arial, sans-serif; font-size: 10pt;">'superglobal' array. These two examples are the equivalent of placing the following code at the beginning of a script:</span>
+
+<pre style="background: white; line-height: 14.4pt; vertical-align: top;"><span class="re0"><span style="color: #000088;">$id</span></span> <span class="sy0"><span style="color: #339933;">=</span></span> <span class="re0"><span style="color: #000088;">$_GET</span></span><span class="br0"><span style="color: #009900;">[</span></span><span class="sth"><span style="color: blue;">'id'</span></span><span class="br0"><span style="color: #009900;">]</span></span><span class="sy0"><span style="color: #339933;">;</span></span></pre>
+
+<pre style="background: white; line-height: 14.4pt; vertical-align: top;"><span class="re0"><span style="color: #000088;">$DOCUMENT_ROOT</span></span> <span class="sy0"><span style="color: #339933;">=</span></span> <span class="re0"><span style="color: #000088;">$_SERVER</span></span><span class="br0"><span style="color: #009900;">[</span></span><span class="sth"><span style="color: blue;">'DOCUMENT_ROOT'</span></span><span class="br0"><span style="color: #009900;">]</span></span><span class="sy0"><span style="color: #339933;">;</span></span></pre>
+
+This feature is a great security risk, and you should ensure that register_globals is <strong>Off</strong> for all scripts (as of PHP 4.2.0 this is the default). It's preferred to go through PHP Predefined Variables instead, such as the superglobal $_REQUEST. Even more secure is to further specify by using: $_ENV, $_GET, $_POST, $_COOKIE, or $_SERVER instead of using the more general superglobal $_REQUEST.
+
+<div class="MsoNormal" style="text-align: justify;">&nbsp;</div>
+
+<div class="MsoNormal"><strong><span style="color: maroon; font-family: Verdana, sans-serif; font-size: 10pt;">How can we parse URL?</span></strong></div>
+
+<div class="MsoNormal"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">mixed = parse_url ( string $url [, int $component = -1 ] )</span></div>
+
+<div class="MsoNormal"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">$url = The URL to parse. Invalid characters are replaced by _. </span></div>
+
+<div class="MsoNormal"><span style="font-family: Verdana, sans-serif; font-size: 10pt;">$component = Specify one of PHP_URL_SCHEME, PHP_URL_HOST, PHP_URL_PORT, PHP_URL_USER, PHP_URL_PASS, PHP_URL_PATH, PHP_URL_QUERY or PHP_URL_FRAGMENT to retrieve just a specific URL component as a string .</span></div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal">&nbsp;</div>
+
+<div class="MsoNormal"><code><span style="color: #0000bb; font-size: 10pt;">&lt;?php</span></code><code>$url </code><code><span style="color: #007700; font-size: 10pt;">=</span></code><code><span style="color: #dd0000; font-size: 10pt;">'http://username:password@hostname/path?arg=value#anchor'</span></code><code><span style="color: #007700; font-size: 10pt;">;</span></code><code><span style="color: #0000bb; font-size: 10pt;">print_r</span></code><code><span style="color: #007700; font-size: 10pt;">(</span></code><code><span style="color: #0000bb; font-size: 10pt;">parse_url</span></code><code><span style="color: #007700; font-size: 10pt;">(</span></code><code><span style="color: #0000bb; font-size: 10pt;">$url</span></code><code><span style="color: #007700; font-size: 10pt;">));</span></code><code>echo&Acirc; </code><code><span style="color: #0000bb; font-size: 10pt;">parse_url</span></code><code><span style="color: #007700; font-size: 10pt;">(</span></code><code><span style="color: #0000bb; font-size: 10pt;">$url</span></code><code><span style="color: #007700; font-size: 10pt;">,</span></code><code><span style="color: #0000bb; font-size: 10pt;">PHP_URL_PATH</span></code><code><span style="color: #007700; font-size: 10pt;">);</span></code><code><span style="color: #0000bb; font-size: 10pt;">?&gt;</span></code></div>
+
+<pre>Array(
+
+[scheme] =&gt; http
+
+[host] =&gt; hostname
+
+[user] =&gt; username
+
+[pass] =&gt; password
+
+[path] =&gt; /path
+
+[query] =&gt; arg=value
+
+[fragment] =&gt; anchor
+
+)</pre>
+
+</div>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

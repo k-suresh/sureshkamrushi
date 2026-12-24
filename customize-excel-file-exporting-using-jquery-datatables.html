@@ -1,0 +1,177 @@
+---
+permalink: /customize-excel-file-exporting-using-jquery-datatables/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I need to format excel data before it gets exported to excel. Not much help from official documentation. So I thought of sharing few formatting tricks which are easy to do. 1) Setting file name, title and button name: buttons...">
+<title>Customize excel file before exporting using jQuery DataTables &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2018</span>
+<h1 class="dh" id="page-title">Customize excel file before exporting using jQuery DataTables</h1>
+<p class="dek">I need to format excel data before it gets exported to excel. Not much help from official documentation. So I thought of sharing few formatting tricks which are easy to do. 1) Setting file name, title and button name: buttons...</p>
+<time class="post-date" datetime="2018-09-04">September 04, 2018</time>
+</section>
+<article class="article">
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+</head>
+
+<body>
+
+<p>I need to format excel data before it gets exported to excel. Not much help from official documentation. So I thought of sharing few formatting tricks which are easy to do.</p>
+
+<p><strong>1)</strong> Setting file name, title and button name:</p>
+
+<pre>buttons: [
+
+{
+
+    extend: 'excelHtml5',
+
+    filename: "File Name You want",
+
+    title: "some title or heading for excel",
+
+    text: 'Export'  //By default it is excel. if you want to change it set "text" value.
+
+}]</pre>
+
+<p><strong>2)</strong> Setting background for your title:</p>
+
+<pre>buttons: [
+
+{
+
+    extend: 'excelHtml5',
+
+    customize: function (xlsx) {
+
+        var sheet = xlsx.xl.worksheets['sheet1.xml'];
+
+        // s = for styling and 5 will make it left align with grey background
+
+        $('row:first c', sheet).attr('s', '5');
+
+    }
+
+}]
+
+</pre>
+
+<p><strong>3)</strong> Setting rows background color alternatively. Add below code inside customize function:</p>
+
+<pre>var sheet = xlsx.xl.worksheets['sheet1.xml'];
+
+var loop = 0;
+
+$('row', sheet).each(function () {
+
+    if (loop % 2 == 0 &amp;&amp; loop &gt; 1) {
+
+        $(this).find("c").attr('s', '5');
+
+    }
+
+    loop++;
+
+});
+
+</pre>
+
+<p><strong>4)</strong> Setting background color for specific text in a column of the sheet</p>
+
+<pre>$('row c[r^="B"]', sheet).each(function () {        // c : look for column, r (Row) == B
+
+    // Get the value
+
+    var columnValue = $('is t', this).text().toLowerCase();
+
+    if (columnValue.indexOf("total") != -1) {
+
+        $(this).attr('s', '7');
+
+        $(this).siblings().attr('s', '7');
+
+    }
+
+});</pre>
+
+<p><strong>5)</strong> Applying border to each cell</p>
+
+<pre>var loop = 0;
+
+$('row', sheet).each(function () {
+
+  $(this).find("c").attr('s', '25');
+
+  loop++;
+
+});</pre>
+
+<p><strong>6)</strong> Excluding specific column to be exported. For excluding last column you can do like this:</p>
+
+<pre>exportOptions: {
+
+ columns: 'th:not(:last-child)'
+
+}</pre>
+
+<p>Reference and more information you can get from: <a href="https://datatables.net/reference/button/excelHtml5" target="_blank" rel="noopener noreferrer">Documentation</a> This is only a brief summary of how to customise the XLSX files. Full details of the XLSX file format and its features are outside the scope of this documentation. Please refer to the <a href="https://msdn.microsoft.com/en-us/library/aa140066(office.10).aspx" target="_blank" rel="noopener noreferrer">Microsoft </a>and <a href="http://officeopenxml.com/SSstyles.php" target="_blank" rel="noopener noreferrer">Office Open XML</a> documentation for details.</p>
+
+</body>
+
+</html>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

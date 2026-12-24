@@ -1,0 +1,257 @@
+---
+permalink: /migration-content-drupal-4-x-drupal-7-x/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="As a project requirement I need to upgrade Drupal project which was built in 4.7 version to latest version i.e. 7.26. The first think, it is my first encounter with Drupal as a developer, yes I developed couple of website with...">
+<title>Migrating content/node from drupal 4.x to drupal 7.x &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2014</span>
+<h1 class="dh" id="page-title">Migrating content/node from drupal 4.x to drupal 7.x</h1>
+<p class="dek">As a project requirement I need to upgrade Drupal project which was built in 4.7 version to latest version i.e. 7.26. The first think, it is my first encounter with Drupal as a developer, yes I developed couple of website with...</p>
+<time class="post-date" datetime="2014-04-11">April 11, 2014</time>
+</section>
+<article class="article">
+<p style="text-align: justify;">As a project requirement I need to upgrade Drupal project which was built in 4.7 version to latest version i.e. 7.26. The first think, it is my first encounter with Drupal as a developer, yes I developed couple of website with Wordpress but Drupal is new to me.</p>
+
+<p style="text-align: justify;">Drupal having a huge support with version 6 &gt; but no support with 4.X and limited support to 5.x.
+
+Initially I install few module to import node/content with CSV/XML but they are not working as expected. I need to import content first which include mainly title, description images(more than one) and attachments (more than 1) for each content. I checked feed, taxanomy csv import, migrate and couple of more but they are able to upload content but not images and attachments.So I thought of writing our own script which will read each node from Drupal 4.x and insert directly into drupal 7.x database.
+
+I am sharing here the same which i have written, it may help someone out their....</p>
+
+Create a PHP file inside drupal4.x and copy below code and run through browser.
+
+<pre>include_once './includes/bootstrap.inc';
+
+define('DRUPAL_ROOT', getcwd());
+
+drupal_bootstrap(DRUPAL_BOOTSTRAP_FULL);
+
+$mysqli = new mysqli("localhost", "root", "", "target_db");
+
+/* check connection */
+
+if ($mysqli-&gt;connect_errno) {
+
+    printf("Connect failed: %s\n", $mysqli-&gt;connect_error);
+
+    exit();
+
+}
+
+
+
+/* HERE I AM LOOGING BETWEEN SPECIFIC NODES.
+
+ * ALTERNATIVELY YOU CAN FETCH NODES AND THAN LOOPING IS ALSO FINE.
+
+ */
+
+for($nodeLoop=1;$nodeLoop&lt;50;$nodeLoop++) {
+
+    $node = node_load($nodeLoop);
+
+    if($node) {
+
+        $node-&gt;type = "page";
+
+        $node-&gt;nid = $nodeLoop;
+
+        $node-&gt;title = addslashes($node-&gt;title);
+
+        $node-&gt;body = addslashes($node-&gt;body);
+
+        $query_node_revision = "INSERT INTO `node_revision` ( `nid` , `uid` , `title` , `log` , `timestamp` , `status` , `comment` , `promote` , `sticky` )
+
+        VALUES (".$node-&gt;nid.", ".$node-&gt;uid.", '".$node-&gt;title."', '".$node-&gt;log."', ".$node-&gt;created.", ".$node-&gt;status.", ".$node-&gt;comment.", ".$node-&gt;promote.", ".$node-&gt;sticky.")";
+
+
+
+        if (!$result = $mysqli-&gt;query($query_node_revision)) {
+
+            exit("fail to run query.");
+
+        }
+
+
+
+        $node-&gt;vid = $mysqli-&gt;insert_id;
+
+
+
+        $query_node = "INSERT INTO `node` ( `nid` , `vid` , `type` , `language` , `title` , `uid` , `status` , `created` , `changed` , `comment` , `promote` , `sticky` , `tnid` , `translate` )
+
+        VALUES (".$node-&gt;nid.",".$node-&gt;vid.",'".$node-&gt;type."', 'und','".$node-&gt;title."',".$node-&gt;uid.",".$node-&gt;status.",".$node-&gt;created.",".$node-&gt;changed.",".$node-&gt;comment.",".$node-&gt;promote.",".$node-&gt;sticky.", 0, 0 )" ;
+
+        if (!$result = $mysqli-&gt;query($query_node)) {
+
+            echo "fail to run node query";
+
+        }
+
+
+
+        $field_data_body = 'INSERT INTO `field_data_body` ( `entity_type` , `bundle` , `deleted` , `entity_id` , `revision_id` , `language` , `delta` , `body_value` , `body_summary` , `body_format` )
+
+        VALUES ("node", "'.$node-&gt;type.'", 0, '.$node-&gt;nid.', '.$node-&gt;vid.', "und", 0, "'.$node-&gt;body.'", "", "bbcode")';
+
+
+
+        if (!$result = $mysqli-&gt;query($field_data_body)) {
+
+            echo "fail to run field_data_body query.";
+
+        }
+
+
+
+        $field_revision_body = 'INSERT INTO `field_revision_body` ( `entity_type` , `bundle` , `deleted` , `entity_id` , `revision_id` , `language` , `delta` , `body_value` , `body_summary` , `body_format` )
+
+        VALUES ("node", "'.$node-&gt;type.'", 0, '.$node-&gt;nid.', '.$node-&gt;vid.', "und", 0, "'.$node-&gt;body.'", "", "bbcode")';
+
+        if (!$result = $mysqli-&gt;query($field_revision_body))
+
+            echo "fail to run field_revision_body query.";
+
+
+
+        //IF NODE HAVING ATTACHMENT OR IMAGES UPLOADED.
+
+        if(count($node-&gt;files)&gt;0){
+
+            $loop = 0;
+
+            foreach($node-&gt;files as $file) {
+
+
+
+                $filepath = "public://".$file-&gt;filename;
+
+                $file_managed = "INSERT INTO `file_managed` (`uid`, `filename`, `uri`, `filemime`, `filesize`, `status`, `timestamp`) VALUES
+
+                (".$node-&gt;uid.", '".$file-&gt;filename."','".$filepath."','".$file-&gt;filemime."', ".$file-&gt;filesize.", ".$node-&gt;status.", ".$node-&gt;created.")";
+
+                if (!$result = $mysqli-&gt;query($file_managed))
+
+                    echo "fail to run file_managed query.";
+
+                $file-&gt;fid = $mysqli-&gt;insert_id;
+
+                $file_usage = "INSERT INTO `file_usage` (`fid`, `module`, `type`, `id`, `count`) VALUES (".$file-&gt;fid.", 'file', 'node', ".$node-&gt;nid.", 1)";
+
+                if (!$result = $mysqli-&gt;query($file_usage))
+
+                    echo "fail to run file_usage query.";
+
+
+
+                if(strstr($file-&gt;filemime, 'application')) {
+
+                    #Keep revision_id same as node revision id
+
+                    $file_attachment_revision = "INSERT INTO `field_revision_field_attachment` VALUES('node', '".$node-&gt;type."', 0, ".$node-&gt;nid.", ".$node-&gt;vid.", 'und', ".$loop.", ".$file-&gt;fid.", 1, '')";
+
+                    if ($result = $mysqli-&gt;query($file_attachment_revision)) {
+
+                        echo "fail to run field_revision_field_attachment query.";
+
+                    }
+
+
+
+                    $file_attachment = "INSERT INTO `field_data_field_attachment` (`entity_type`, `bundle`, `deleted`, `entity_id`, `revision_id`, `language`, `delta`, `field_attachment_fid`, `field_attachment_display`, `field_attachment_description`)
+
+                    VALUES ('node', '".$node-&gt;type."', 0, ".$node-&gt;nid.", ".$node-&gt;vid.", 'und', ".$loop.", ".$file-&gt;fid.", 1, '')";
+
+                    if (!$result = $mysqli-&gt;query($file_attachment))
+
+                        echo "fail to run field_data_field_attachment query";
+
+                } else {
+
+                    $revision_field_image = "INSERT INTO `field_revision_field_content_image` (`entity_type`, `bundle`, `deleted`, `entity_id`, `revision_id`, `language`, `delta`, `field_content_image_fid`, `field_content_image_description`)
+
+                    VALUES ('node', '".$node-&gt;type."', 0, ".$node-&gt;nid.", ".$node-&gt;vid.", 'und', ".$loop.", ".$file-&gt;fid.", '".$file-&gt;description."')";
+
+                    if (!$result = $mysqli-&gt;query($revision_field_image))
+
+                        echo "fail to run field_revision_field_content_image query";
+
+
+
+                    $field_image = "INSERT INTO `field_data_field_content_image` (`entity_type`, `bundle`, `deleted`, `entity_id`, `revision_id`, `language`, `delta`, `field_content_image_fid`, `field_content_image_description`)
+
+                    VALUES ('node', '".$node-&gt;type."', 0, ".$node-&gt;nid.", ".$node-&gt;vid.", 'und', ".$loop.", ".$file-&gt;fid.", '".$file-&gt;description."')";
+
+                    if (!$result = $mysqli-&gt;query($field_image))
+
+                        echo "fail to run query no 98";
+
+                }
+
+                $loop++;
+
+            }
+
+        }
+
+
+
+    }
+
+}</pre>
+
+
+
+
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

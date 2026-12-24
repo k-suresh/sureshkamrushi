@@ -1,0 +1,709 @@
+---
+permalink: /mysql-function-between-and-in-left-join/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MySql Function Between.. AND in LEFT JOIN If we are storing range of values in a field in a table and we want to see what are the values falling between these range, we can use &quot;Between.. and&quot; function along with Left Join in...">
+<title>MySql Function Between.. AND in LEFT JOIN &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2013</span>
+<h1 class="dh" id="page-title">MySql Function Between.. AND in LEFT JOIN</h1>
+<p class="dek">MySql Function Between.. AND in LEFT JOIN If we are storing range of values in a field in a table and we want to see what are the values falling between these range, we can use &quot;Between.. and&quot; function along with Left Join in...</p>
+<time class="post-date" datetime="2013-08-10">August 10, 2013</time>
+</section>
+<article class="article">
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="font-family: 'Verdana','sans-serif';">MySql Function Between.. AND in LEFT JOIN</span></b>
+
+<div data-blogger-escaped-style="margin-bottom: .0001pt; margin: 0in; mso-add-space: auto;">
+
+
+
+<span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">If we are storing range of values in a field in a table and we want to see what are the values falling between these range, we can use "Between.. and" function along with Left Join in Mysql.</span></span>
+
+
+
+</div>
+
+<div data-blogger-escaped-style="margin-bottom: .0001pt; margin: 0in; mso-add-space: auto;">
+
+
+
+<span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">Below is the an example to explain it in detail:</span></span>
+
+
+
+</div>
+
+<div data-blogger-escaped-style="margin-bottom: .0001pt; margin: 0in; mso-add-space: auto;">
+
+
+
+<span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">1) Table : salary</span></span>
+
+
+
+</div>
+
+<div data-blogger-escaped-style="margin-bottom: .0001pt; margin: 0in; mso-add-space: auto;">
+
+
+
+<span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">Â Salary table holds fields like id, name and salary.Â Â </span></span>
+
+
+
+</div>
+
+<div data-blogger-escaped-style="margin-bottom: .0001pt; margin: 0in; mso-add-space: auto;">
+
+
+
+<span style="color: #800000; font-family: 'Verdana','sans-serif';">Â </span><span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">Structure:</span></span>
+
+
+
+</div>
+
+<pre>CREATE TABLE IF NOT EXISTS `salary` ( `id` int(11) NOT NULL,Â  `name` varchar(25) NOT NULL,`salary` int(11) NOT NULL ) ENGINE=InnoDB DEFAULT CHARSET=latin1;</pre>
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';">Insert some test values</span></b><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">:</span></span></b>
+
+<pre>INSERT INTO `salary` (`id`, `name`, `salary`) VALUES (1, 'A', 2000),(2, 'B', 3000),(3, 'C', 4000),(4, 'D', 3000),(5, 'E', 2000),(6, 'F', 5000);</pre>
+
+<div data-blogger-escaped-style="margin-bottom: .0001pt; margin: 0in; mso-add-space: auto;">
+
+
+
+Â <span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">2) Table : grade</span></span>
+
+
+
+</div>
+
+<span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">Â grade table holds fields like class (holds class name for each grade),lower (lower limit of salary for a particular grade), upper (upper limit of salary for particular grade)</span></span><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">Â  Â  </span></span></b>
+
+<pre>CREATE TABLE IF NOT EXISTS `grade` ( `class` varchar(2) NOT NULL,`lower` int(11) NOT NULL,Â  `upper` int(11) NOT NULL) ENGINE=InnoDB DEFAULT CHARSET=latin1;</pre>
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';">Insert some test values</span></b><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';"><span style="color: #000000;">:</span></span></b>
+
+<pre>INSERT INTO `grade` (`class`, `lower`, `upper`) VALUES ('A1', 2000, 3000),('A2', 3001, 4000),('A3', 4001, 5000),('A4', 5001, 6000);</pre>
+
+<div data-blogger-escaped-style="margin-bottom: .0001pt; margin: 0in; mso-add-space: auto;">
+
+
+
+Â <b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';">Run below query you will get class for each employee as per their salary. </span></b>
+
+
+
+</div>
+
+<pre><span style="color: #000000;">SELECT</span>Â salaryÂ <span style="color: #000000;">.</span>Â <span style="color: #000000;">*</span>Â <span style="color: #000000;">,</span>Â gradeÂ <span style="color: #000000;">.</span>Â <span style="color: #000000;">*</span> <span style="color: #000000;">FROM</span>Â <span style="color: #000000;">`salary`</span>Â <span style="color: #000000;">
+
+  LEFT</span>Â <span style="color: #000000;">JOIN</span>Â gradeÂ <span style="color: #000000;">ON</span>Â <span style="color: #000000;">`salary`</span> <span style="color: #000000;">BETWEEN</span>Â lower<span style="color: #000000;"> AND</span>Â upper</pre>
+
+<div data-blogger-escaped-style="margin-bottom: .0001pt; margin: 0in; mso-add-space: auto;">
+
+
+
+&nbsp;
+
+
+
+</div>
+
+<table border="0" cellpadding="0" data-blogger-escaped-style="mso-cellspacing: 1.5pt; mso-yfti-tbllook: 1184;">
+
+<thead>
+
+<tr data-blogger-escaped-style="mso-yfti-firstrow: yes; mso-yfti-irow: 0;">
+
+<td valign="top">
+
+<div align="center">
+
+
+
+<b><span style="color: #000000; font-family: 'Arial','sans-serif';">id</span></b>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="center">
+
+
+
+<b><span style="color: #000000; font-family: 'Arial','sans-serif';">name</span></b>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="center">
+
+
+
+<b><span style="color: #000000; font-family: 'Arial','sans-serif';">salary</span></b>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="center">
+
+
+
+<b><span style="color: #000000; font-family: 'Arial','sans-serif';">class</span></b>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="center">
+
+
+
+<b><span style="color: #000000; font-family: 'Arial','sans-serif';">lower</span></b>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="center">
+
+
+
+<b><span style="color: #000000; font-family: 'Arial','sans-serif';">upper</span></b>
+
+
+
+</div></td>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr data-blogger-escaped-style="mso-yfti-irow: 1;">
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">1</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">A</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">2000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">A1</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">2000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">3000</span>
+
+
+
+</div></td>
+
+</tr>
+
+<tr data-blogger-escaped-style="mso-yfti-irow: 2;">
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">2</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">B</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">3000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">A1</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">2000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">3000</span>
+
+
+
+</div></td>
+
+</tr>
+
+<tr data-blogger-escaped-style="mso-yfti-irow: 3;">
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">3</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">C</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">4000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">A2</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">3001</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">4000</span>
+
+
+
+</div></td>
+
+</tr>
+
+<tr data-blogger-escaped-style="mso-yfti-irow: 4;">
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">4</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">D</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">3000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">A1</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">2000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">3000</span>
+
+
+
+</div></td>
+
+</tr>
+
+<tr data-blogger-escaped-style="mso-yfti-irow: 5;">
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">5</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">E</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">2000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">A1</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">2000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">3000</span>
+
+
+
+</div></td>
+
+</tr>
+
+<tr data-blogger-escaped-style="mso-yfti-irow: 6; mso-yfti-lastrow: yes;">
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">6</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">F</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">5000</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div>
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">A3</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">4001</span>
+
+
+
+</div></td>
+
+<td valign="top">
+
+<div align="right">
+
+
+
+<span style="color: #000000; font-family: 'Arial','sans-serif';">5000</span>
+
+
+
+</div></td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

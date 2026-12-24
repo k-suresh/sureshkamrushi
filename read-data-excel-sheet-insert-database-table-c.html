@@ -1,0 +1,167 @@
+---
+permalink: /read-data-excel-sheet-insert-database-table-c/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reading excel file using EPPlus package and inserting into table is very easy in C# MVC framework. Here I have created a simple method which expect file name (with full path) as only parameter and read first worksheet and dump...">
+<title>How to read data from excel sheet and insert into database table in C# &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2018</span>
+<h1 class="dh" id="page-title">How to read data from excel sheet and insert into database table in C#</h1>
+<p class="dek">Reading excel file using EPPlus package and inserting into table is very easy in C# MVC framework. Here I have created a simple method which expect file name (with full path) as only parameter and read first worksheet and dump...</p>
+<time class="post-date" datetime="2018-08-22">August 22, 2018</time>
+</section>
+<article class="article">
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+</head>
+
+<body>
+
+<p>Reading excel file using <a href="https://github.com/JanKallman/EPPlus/wiki" target="_blank" rel="noopener noreferrer">EPPlus package</a> and inserting into table is very easy in C# MVC framework. Here I have created a simple method which expect file name (with full path) as only parameter and read first worksheet and dump data into table. Following item you need to considered before you copy below code:</p>
+
+<p><strong>1)</strong> Below code only read first sheet of the workbook. Yes you can modify it anytime to read multiple sheets.</p>
+
+<p><strong>2)</strong> It assumes that, data which need to be inserted start from the top of the excel. Means there is no column header.</p>
+
+<p><strong>3)</strong> And below insert statement does not include column name (which specific to my requirement).</p>
+
+<p>Such statments called "<a href="https://www.xaprb.com/blog/2006/07/07/what-is-a-sql-blind-insert/" target="_blank" rel="noopener noreferrer"><strong>blind insert</strong></a>". One should include column name in insert statements. Blind insert are highly <strong>not recommanded</strong>.</p>
+
+<pre>public bool readXLS(string FilePath)
+
+{
+
+    FileInfo existingFile = new FileInfo(FilePath);
+
+    using (ExcelPackage package = new ExcelPackage(existingFile))
+
+    {
+
+        //get the first worksheet in the workbook
+
+        ExcelWorksheet worksheet = package.Workbook.Worksheets[1];
+
+        int colCount = worksheet.Dimension.End.Column;  //get Column Count
+
+        int rowCount = worksheet.Dimension.End.Row;     //get row count
+
+        string queryString = "INSERT INTO tableName VALUES";        //Here I am using "blind insert". You can specify the column names Blient inset is strongly not recommanded
+
+        string eachVal = "";
+
+        bool status;
+
+        for (int row = 1; row &lt;= rowCount; row++)
+
+        {
+
+            queryString += "(";
+
+            for (int col = 1; col &lt;= colCount; col++)
+
+            {
+
+                eachVal = worksheet.Cells[row, col].Value.ToString().Trim();
+
+                queryString += "'" + eachVal + "',";
+
+            }
+
+            queryString = queryString.Remove(queryString.Length - 1, 1);    //removing last comma (,) from the string
+
+            if (row % 1000 == 0)        //On every 1000 query will execute, as maximum of 1000 will be executed at a time.
+
+            {
+
+                queryString += ")";
+
+                status = this.runQuery(queryString);    //executing query
+
+                if (status == false)
+
+                    return status;
+
+                queryString = "INSERT INTO tableName VALUES";
+
+            }
+
+            else
+
+            {
+
+                queryString += "),";
+
+            }
+
+        }
+
+        queryString = queryString.Remove(queryString.Length - 1, 1);    //removing last comma (,) from the string
+
+        status = this.runQuery(queryString);    //executing query
+
+        return status;
+
+    }
+
+}
+
+</pre>
+
+</body>
+
+</html>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,167 @@
+---
+permalink: /php-mysql-interview-questions/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Some PHP interview question i am sharing with you, which are really interesting and upgraded my knowledge. It might help you out...:) 1) Maximum length of HTTP GET request? - Browser support minimum of 2KB to maximum of 8 KB...">
+<title>PHP-Mysql Interview Questions &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2013</span>
+<h1 class="dh" id="page-title">PHP-Mysql Interview Questions</h1>
+<p class="dek">Some PHP interview question i am sharing with you, which are really interesting and upgraded my knowledge. It might help you out...:) 1) Maximum length of HTTP GET request? - Browser support minimum of 2KB to maximum of 8 KB...</p>
+<time class="post-date" datetime="2013-08-10">August 10, 2013</time>
+</section>
+<article class="article">
+Some PHP interview question i am sharing with you, which are really interesting and upgraded my knowledge. It might help you out...:)
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #984806; font-family: Verdana,sans-serif;">1) Maximum length of HTTP GET request?</span></b>
+
+- Browser support minimum of 2KB to maximum of 8 KB like MSIE and Safari about 2KB, in Opera about 4KB and in Firefox about 8KB.
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #984806; font-family: Verdana,sans-serif;">2) How to jump to a particular record set after fetching all the records form table?</span></b>
+
+bool mysql_data_seek ( resource $result , int $row_number );
+
+
+
+<b><span style="color: #984806; font-family: Verdana,sans-serif;">3) How to store the session into the database</span></b>
+
+PHP provides session_set_save_handler() function that allows you override the default session mechanism. And it takes six arguments, each of which is a name of function.
+
+session_set_save_handler() sets the user-level session storage functions which are used for storing and retrieving data associated with a session. This is most useful when a storage method other than those supplied by PHP sessions is preferred. i.e. Storing the session data in a local database.
+
+
+
+Parameters: Open, Close, Read, Write, Destroy, GC (garbage collector)
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #984806; font-family: Verdana,sans-serif;">4) In-built Exceptions functions available to use in PHP?</span></b>
+
+Following are the in-built functions available with Exception handling in PHP:
+
+
+
+getMessage();Â Â Â Â Â Â Â Â Â  // message of exception
+
+getCode();Â Â Â Â Â Â Â Â Â Â Â Â Â  // code of exception
+
+getFile();Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â  // source filename
+
+getLine();Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â  // source line
+
+getTrace();Â Â Â Â Â Â Â Â Â Â Â Â Â  // an array of the backtrace()
+
+getPrevious();Â Â Â Â Â Â Â Â Â  // previous exception
+
+getTraceAsString();Â  // formatted string of trace
+
+
+
+<b><span style="color: #984806; font-family: Verdana,sans-serif;">5) Maximum values that can the store with SET Data type of mysql?</span></b>
+
+Mysql set can take zero or more values but at the maximum it can take 64 values
+
+
+
+<b><span style="color: #984806; font-family: Verdana,sans-serif;">6) How do you find out what is the next auto increment id?</span></b>
+
+SHOW TABLE STATUS FROM DBName
+
+
+
+<b><span style="color: #984806; font-family: Verdana,sans-serif;">7) What is the difference between SET and ENUM?</span></b>
+
+A SET is a string object that can have zero or more values.
+
+A SET can have a maximum of 64 different members.
+
+An enumeration can have a maximum of 65,535 elements.
+
+If you set a SET column to an unsupported value, the value is ignored.
+
+If you insert an invalid value into an ENUM (that is, a string not present in the list of allowed values), the empty string is inserted instead as a special error value.
+
+If an ENUM column is declared to allow NULL, the NULL value is a legal value for the column, and the default value is NULL. If an ENUM column is declared NOT NULL, its default value is the first element of the list of allowed values.
+
+Values from the list of allowable elements in the column specification are numbered beginning with
+
+The index of the NULL value is NULL
+
+The index value of the empty string error value is 0. This means that you can use the followingÂ Â Â Â  SELECT statement to find rows into which invalid ENUM values were assigned:
+
+mysql&gt; SELECT * FROM tbl_name WHERE enum_col=0;
+
+
+
+<b><span style="color: #984806; font-family: Verdana,sans-serif;">8) Is there a query that will Prefix a 0 to a x amount of times?</span></b>
+
+<strong>Example</strong>: In my table i have column with 4 Digit number as 1234, now client want it to make six digit number (001234) without changing the numeric value, so is there any query that will update my table values to six digit number without affecting the values.
+
+
+
+INT(6) UNSIGNED ZEROFIL
+
+OR
+
+update tableName set FieldName = LPAD(FieldName,6,'0');
+
+
+
+For more interview questions on Mysql you can visit: <a title="MySql Interview Questions" href="https://www.deskbright.com/sql/mysql-interview-questions/" target="_blank" rel="noopener noreferrer">Deskbright</a>
+
+
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,105 @@
+---
+permalink: /installing-laravel-5-wamp-xampp/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Follow below steps to configure/install Laravel 5.4 on WAMP or XAMPP servers. To install you need composer and wamp (for XAMPP also you can follow the same steps) running in your local system. Step 1. Download the composer...">
+<title>Installing laravel 5 on WAMP or XAMPP &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2017</span>
+<h1 class="dh" id="page-title">Installing laravel 5 on WAMP or XAMPP</h1>
+<p class="dek">Follow below steps to configure/install Laravel 5.4 on WAMP or XAMPP servers. To install you need composer and wamp (for XAMPP also you can follow the same steps) running in your local system. Step 1. Download the composer...</p>
+<time class="post-date" datetime="2017-07-07">July 07, 2017</time>
+</section>
+<article class="article">
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+</head>
+
+<body>
+
+<p>Follow below steps to configure/install Laravel 5.4 on WAMP or XAMPP servers.</p>
+
+<p>To install you need composer and wamp (for XAMPP also you can follow the same steps) running in your local system.</p>
+
+<p><strong>Step 1.</strong> Download the composer from official <a href="https://getcomposer.org/" target="_blank" rel="noopener noreferrer">composer</a> site. You can also get the composer link from Laraval documentation page <a href="https://laravel.com/docs/5.4" target="_blank" rel="noopener noreferrer">HERE</a>.</p>
+
+<p><strong>Step 2.</strong> Install composer once executable file is downloaded. To make sure composer is install, go to command prompt and type "composer", you must get screen like below:</p>
+
+<p><a href="http://sforsuresh.in/wp-content/uploads/2017/07/Laraval_composer.png" target="_blank" rel="noopener noreferrer"><img class="alignnone wp-image-1574 size-medium" src="http://sforsuresh.in/wp-content/uploads/2017/07/Laraval_composer-300x173.png" alt="Laraval Composer" width="300" height="173" /></a></p>
+
+<p><strong>Step 3.</strong> Now with the help of composer you can create your first laraval project. Go to the command prompt and change the directory to "wamp64/www" and type the command as below:</p>
+
+<p><strong>composer create-project --prefer-dist laravel/laravel blog</strong></p>
+
+<p>Here composer will create the project with folder "blog". And will download all dependencies and configure laravel for you. It will take some time as it will download from the net.</p>
+
+<p><a href="http://sforsuresh.in/wp-content/uploads/2017/07/Laraval_creating_project.png" target="_blank" rel="noopener noreferrer"><img class="alignnone wp-image-1576 size-medium" src="http://sforsuresh.in/wp-content/uploads/2017/07/Laraval_creating_project-300x174.png" alt="Laraval creating project" width="300" height="174" /></a></p>
+
+<p><strong>Step 4:</strong> Once composer done with installation just check "blog" folder in your "www" directory. Now to make it work you need run command as "<strong>php artisan serve</strong>" like below. It will create project accessible with localhost port 8000. everytime you need to access project you need to do this step.</p>
+
+<p><a href="http://sforsuresh.in/wp-content/uploads/2017/07/Laraval_start_project.png" target="_blank" rel="noopener noreferrer"><img class="alignnone wp-image-1578 size-medium" src="http://sforsuresh.in/wp-content/uploads/2017/07/Laraval_start_project-300x174.png" alt="Laraval start project" width="300" height="174" /></a></p>
+
+<p><strong>Step 5:</strong> Now go to browser and access the "blog" project like "<strong>http://localhost:8000/</strong>". Laravel Welcome page will get displyed.</p>
+
+<p><a href="http://sforsuresh.in/wp-content/uploads/2017/07/Laraval_project.png" target="_blank" rel="noopener noreferrer"><img class="alignnone wp-image-1577 size-medium" src="http://sforsuresh.in/wp-content/uploads/2017/07/Laraval_project-300x238.png" alt="Laraval project" width="300" height="238" /></a></p>
+
+<p>That it's!!!</p>
+
+</body>
+
+</html>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

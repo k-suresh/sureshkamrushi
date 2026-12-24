@@ -1,0 +1,301 @@
+---
+permalink: /payumoney-php-payment-gateway-integration/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Today i have integrated PayUMoney to my website, thought of sharing. Here i am sharing how a developer can integrate PayUMoney payment getway to the website. View More: Payumoney integration using Codeigniter Step 1 : Login to...">
+<title>PayUMoney: PHP payment gateway integration &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2017</span>
+<h1 class="dh" id="page-title">PayUMoney: PHP payment gateway integration</h1>
+<p class="dek">Today i have integrated PayUMoney to my website, thought of sharing. Here i am sharing how a developer can integrate PayUMoney payment getway to the website. View More: Payumoney integration using Codeigniter Step 1 : Login to...</p>
+<time class="post-date" datetime="2017-05-07">May 07, 2017</time>
+</section>
+<article class="article">
+<p>Today i have integrated PayUMoney to my website, thought of sharing. Here i am sharing how a developer can integrate PayUMoney payment getway to the website.</p>
+
+<p style="text-align: center;">View More:<a href="../payumoney-codeigniter-php-integration/" target="_blank" rel="noopener noreferrer"><strong>Payumoney integration using Codeigniter</strong></a></p>
+
+<p><strong>Step 1</strong>: Login to <a title="PayuMoney" href="https://www.payumoney.com/" target="_blank" rel="noopener noreferrer">PayUMoney.com</a> as an merchant and get activated your account. Be ready with your PAN card and Bank account details for registration. After completion you will get merchant key and salt which we need while integration.</p>
+
+<p><strong>Step 2</strong>: Create a file with "securepayment.php" and post your date on this page. So that we can bind the information and send it to PayUMoney payment gateway page.</p>
+
+<p><strong>Notes:</strong> I have created constants for configuration values (first 3 lines), you can create a different file and include it, so that all constants are available and accessible on this page.This page collect your cart information and pass to payment getway. You need to submit (using post method) your cart on this page and pass values "email", "mobile", "firstname", "lastname" and "totalcost". This page will collect information and create a hash string and pass it with other information to PayUMoney page.</p>
+
+<pre>&lt;?php
+
+define('MERCHANT_KEY', 'gtKFFx');
+
+define('SALT', 'eCwWELxi');
+
+define('PAYU_BASE_URL', 'https://test.payu.in');    //Testing url
+
+//define('PAYU_BASE_URL', 'https://secure.payu.in');  //actual URL
+
+define('SUCCESS_URL', 'order-success.php');  //have complete url
+
+define('FAIL_URL', 'order-fail.php');    //add complete url
+
+$txnid = substr(hash('sha256', mt_rand() . microtime()), 0, 20);
+
+$email = $_POST['email'];
+
+$mobile = $_POST['mobile'];
+
+$firstName = $_POST['firstName'];
+
+$lastName = $_POST['lastName'];
+
+$totalCost = $_POST['totalCost'];
+
+$hash         = '';
+
+//Below is the required format need to hash it and send it across payumoney page. <strong>UDF </strong>means User Define Fields.
+
+//$hashSequence = "key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5|udf6|udf7|udf8|udf9|udf10";
+
+$hash_string = MERCHANT_KEY."|".$txnid."|".$totalCost."|"."productinfo|".$firstName."|".$email."|||||||||||".SALT;
+
+$hash = strtolower(hash('sha512', $hash_string));
+
+$action = PAYU_BASE_URL . '/_payment';
+
+
+
+?&gt;
+
+&lt;form action="&lt;?php echo $action; ?&gt;" method="post" name="payuForm" id="payuForm" style="display: none"&gt;
+
+  &lt;input type="hidden" name="key" value="&lt;?php echo MERCHANT_KEY ?&gt;" /&gt;
+
+  &lt;input type="hidden" name="hash" value="&lt;?php echo $hash ?&gt;"/&gt;
+
+  &lt;input type="hidden" name="txnid" value="&lt;?php echo $txnid ?&gt;" /&gt;
+
+  &lt;input name="amount" type="number" value="&lt;?php echo $totalCost; ?&gt;" /&gt;
+
+  &lt;input type="text" name="firstname" id="firstname" value="&lt;?php echo $firstName; ?&gt;" /&gt;
+
+  &lt;input type="email" name="email" id="email" value="&lt;?php echo $email; ?&gt;" /&gt;
+
+  &lt;input type="text" name="phone" value="&lt;?php echo $mobile; ?&gt;" /&gt;
+
+  &lt;textarea name="productinfo"&gt;&lt;?php echo "productinfo"; ?&gt;&lt;/textarea&gt;
+
+  &lt;input type="text" name="surl" value="&lt;?php echo SUCCESS_URL; ?&gt;" /&gt;
+
+  &lt;input type="text" name="furl" value="&lt;?php echo  FAIL_URL?&gt;"/&gt;
+
+  &lt;input type="text" name="service_provider" value="payu_paisa"/&gt;
+
+  &lt;input type="text" name="lastname" id="lastname" value="&lt;?php echo $lastName ?&gt;" /&gt;
+
+&lt;/form&gt;
+
+&lt;script type="text/javascript"&gt;
+
+  var payuForm = document.forms.payuForm;
+
+  payuForm.submit();
+
+&lt;/script&gt;
+
+</pre>
+
+<p><strong>Step 3</strong>: Create a "order-fail.php" file and add below code: If transaction fails somehow, it will return to this page with "status","txnid" and "hash". Here I am not storing failed transactions in any of my tables, but it is recommendation to insert information into the table for future reference. This transaction is also being track in PayUMoney account.</p>
+
+<pre>&lt;?php
+
+$status=$_POST["status"];
+
+$firstname=$_POST["firstname"];
+
+$amount=$_POST["amount"];
+
+$txnid=$_POST["txnid"];
+
+$posted_hash=$_POST["hash"];
+
+$key=$_POST["key"];
+
+$productinfo=$_POST["productinfo"];
+
+$email=$_POST["email"];
+
+$salt="fGxoywOg8S";
+
+If (isset($_POST["additionalCharges"])) {
+
+    $additionalCharges=$_POST["additionalCharges"];
+
+  $retHashSeq = $additionalCharges.'|'.$salt.'|'.$status.'|||||||||||'.$email.'|'.$firstname.'|'.$productinfo.'|'.$amount.'|'.$txnid.'|'.$key;
+
+ } else {
+
+    $retHashSeq = $salt.'|'.$status.'|||||||||||'.$email.'|'.$firstname.'|'.$productinfo.'|'.$amount.'|'.$txnid.'|'.$key;
+
+}
+
+$hash = hash("sha512", $retHashSeq);
+
+if ($hash != $posted_hash) {
+
+    echo "Invalid Transaction. Please try again";
+
+} else {
+
+  echo "&lt;h3&gt;Your order status is ". $status .".&lt;/h3&gt;";
+
+  echo "&lt;h4&gt;Your transaction id for this transaction is ".$txnid.". You may try making the payment by clicking the link below.&lt;/h4&gt;";
+
+}
+
+?&gt;
+
+&lt;!--Please enter your website homepagge URL --&gt;
+
+&lt;p&gt;&lt;a href=http://sforsuresh.in/&gt; Try Again&lt;/a&gt;&lt;/p&gt;
+
+</pre>
+
+<p><strong>Step 4</strong>: Create a success page as "order-success.php" and add below code: Once user pay the money, he will redirected to this page with other information. Here we are verifying the posted "hash" value with return "hash" value. if it is same transaction is success else error in processing. It is good to store the transaction details like "txnid" and "hash" in table after transaction is successful.</p>
+
+<pre>&lt;?php
+
+$status = $_POST["status"];
+
+$firstname = $_POST["firstname"];
+
+$amount = $_POST["amount"];
+
+$txnid = $_POST["txnid"];
+
+$posted_hash = $_POST["hash"];
+
+$key = $_POST["key"];
+
+$productinfo = $_POST["productinfo"];
+
+$email = $_POST["email"];
+
+$salt = "GQs7yium";
+
+
+
+If (isset($_POST["additionalCharges"])) {
+
+  $additionalCharges = $_POST["additionalCharges"];
+
+  $retHashSeq = $additionalCharges . '|' . $salt . '|' . $status . '|||||||||||' . $email . '|' . $firstname . '|' . $productinfo . '|' . $amount . '|' . $txnid . '|' . $key;
+
+} else {
+
+
+
+  $retHashSeq = $salt . '|' . $status . '|||||||||||' . $email . '|' . $firstname . '|' . $productinfo . '|' . $amount . '|' . $txnid . '|' . $key;
+
+}
+
+$hash = hash("sha512", $retHashSeq);
+
+
+
+if ($hash != $posted_hash) {
+
+  echo "Invalid Transaction. Please try again";
+
+} else {
+
+
+
+  echo "&lt;h3&gt;Thank You. Your order status is " . $status . ".&lt;/h3&gt;";
+
+  echo "&lt;h4&gt;Your Transaction ID for this transaction is " . $txnid . ".&lt;/h4&gt;";
+
+  echo "&lt;h4&gt;We have received a payment of Rs. " . $amount . ". Your order will soon be shipped.&lt;/h4&gt;";
+
+}
+
+?&gt;
+
+</pre>
+
+<p>That's all!!! A detail explanation of the mandatory fields that you need to send along with your request, please double check before you make a request that all fields are map correctly or not:</p>
+
+<ol>
+
+<li><strong>key: </strong> This is Merchant Key, you can get this once you register with PayUMoney.</li>
+
+<li><strong>txnid:</strong> An alphanumeric Transaction ID, uniquely identify each transaction, it should be retain every time we make a retquest.</li>
+
+<li><strong>amount</strong>: Total amount (it should be float value) that need to process.</li>
+
+<li><strong>productinfo</strong> : Description of the Product .</li>
+
+<li><strong>firstname: </strong>First Name of the user who is paying money.</li>
+
+<li><strong>email:</strong> Email Id of the user.</li>
+
+<li><strong>phone</strong> : Contact number of the user it can be a mobile or landline number.</li>
+
+<li><strong>surl</strong> : Success page URL where PayUMoney will redirect after successful payment. In our case it is "order-success.php".</li>
+
+<li><strong>furl</strong> : Failure URL where PayUMoney will redirect after failed payment. In our example it is "order-fail.php"</li>
+
+<li><strong>hash: </strong>This is an encrypted value generated to protect against data tampering during transaction. PayUmoney uses SHA-512 hash function which belong to SHA-2 Familty of Cryptographic functions. hash = sha512(key|txnid|amount|productinfo|firstname|email|u df1|udf2|udf3|udf4|udf5||||||salt) (SALT will be provided by PayUMoney)</li>
+
+<li><strong>service_provider</strong> : It must always be 'payu_paisa'.</li>
+
+</ol>
+
+<p>For More reff you can refer to offical documentation of <a title="PayuMoney Documentation" href="https://www.payumoney.com/dev-guide/webcheckout/redirect.html" target="_blank" rel="noopener noreferrer">PayUMoney</a>.</p>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

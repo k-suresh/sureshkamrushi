@@ -1,0 +1,273 @@
+---
+permalink: /htaccess-and-modrewrite/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="# How to hide extension through htaccess? RewriteRule ^viewnews/([0-9]+)/(.*)$ viewnews.php?news_id=$1 [L] RewriteRule ^gallery/(.+)/(.+)/([0-9]+)$ gallery.php?cat_id=$1&amp;page=$2&amp;list=$3 [L] # URL are case sensitive? In...">
+<title>Htaccess and Modrewrite &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2013</span>
+<h1 class="dh" id="page-title">Htaccess and Modrewrite</h1>
+<p class="dek"># How to hide extension through htaccess? RewriteRule ^viewnews/([0-9]+)/(.*)$ viewnews.php?news_id=$1 [L] RewriteRule ^gallery/(.+)/(.+)/([0-9]+)$ gallery.php?cat_id=$1&amp;page=$2&amp;list=$3 [L] # URL are case sensitive? In...</p>
+<time class="post-date" datetime="2013-08-10">August 10, 2013</time>
+</section>
+<article class="article">
+<div>
+
+
+
+<b><span style="color: #800000; font-family: 'Verdana','sans-serif';"># How to hide extension through htaccess?</span></b>
+
+
+
+</div>
+
+<div>
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="font-family: 'Verdana','sans-serif';">RewriteRule</span></b><span style="font-family: 'Verdana','sans-serif';"> ^viewnews/([0-9]+)/(.*)$ viewnews.php?news_id=$1 [L]</span>
+
+
+
+</div>
+
+<div>
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="font-family: 'Verdana','sans-serif';">RewriteRule</span></b><span style="font-family: 'Verdana','sans-serif';"> ^gallery/(.+)/(.+)/([0-9]+)$ gallery.php?cat_id=$1&amp;page=$2&amp;list=$3 [L]</span>
+
+
+
+</div>
+
+<div></div>
+
+<div>
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';"># URL are case sensitive?</span></b>
+
+
+
+</div>
+
+<div>
+
+
+
+<span style="font-family: 'Verdana','sans-serif';">In Windows, links will get to your pages regardless of capitalization (or lack of it). So if the search engine indexed your page when it was www.example.com/page01.htm, it will still find it even if you renamed it www.example.com/PAGE01.htm (but read on, as there ARE ways that capitalization might effect you). In a Linux or Unix-based environment, things are a little different. The good news is that the base URL (www.example.com) will resolve correctly regardless of capitalization. The (potentially) bad news is that the other pages will not. So if your site is hosted in a Linux/Unix environment and you rename your page www.example.com/PopularPage.htm to www.example.com/popularpage.htm.Â </span>
+
+
+
+</div>
+
+<div>
+
+
+
+&nbsp;
+
+
+
+</div>
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';">Advantage/ Uses of htaccess? </span></b>
+
+<div data-blogger-escaped-style="margin-left: .5in; mso-list: l0 level1 lfo1; text-align: justify; text-indent: -.25in;">
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;">1)Â Â  </b><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="text-decoration: underline;"><span style="font-family: 'Verdana','sans-serif';">Authorization, authentication</span></span></b><span style="font-family: 'Verdana','sans-serif';">: .htaccess files are often used to specify the security restrictions for the particular directory, hence the filename "access". The .htaccess file is often accompanied by an .htpasswd file which stores valid usernames and their passwords.</span>
+
+
+
+</div>
+
+<div data-blogger-escaped-style="margin-left: .5in; text-align: justify;">
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;">2)Â Â  </b><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="text-decoration: underline;"><span style="font-family: 'Verdana','sans-serif';">Customized error responses</span></span></b><span style="font-family: 'Verdana','sans-serif';">: Changing the page that is shown when a server-side error occurs, for example HTTP 404 Not Found.</span>
+
+
+
+</div>
+
+<pre data-blogger-escaped-style="margin-left: .5in;"><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="text-decoration: underline;"><span style="font-family: 'Verdana','sans-serif';">Example</span></span></b><span style="font-family: 'Verdana','sans-serif';"> : </span>ErrorDocument404/notfound.html</pre>
+
+<div data-blogger-escaped-style="margin-left: .5in; mso-list: l0 level1 lfo1; text-align: justify; text-indent: -.25in;">
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;">3)</b><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="text-decoration: underline;"><span style="font-family: 'Verdana','sans-serif';">Rewriting URLs</span></span></b><span style="font-family: 'Verdana','sans-serif';">: Servers often use .htaccess to rewrite "ugly" URLs to shorter and prettier ones.</span>
+
+
+
+</div>
+
+<div data-blogger-escaped-style="margin-left: .5in; mso-list: l0 level1 lfo1; text-indent: -.25in;">
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;">4)Â Â  </b><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="text-decoration: underline;"><span style="font-family: 'Verdana','sans-serif';">Cache Control</span></span></b><span style="font-family: 'Verdana','sans-serif';">: .htaccess files allow a server to control User agent caching used by web browsers to reduce bandwidth usage, server load, and perceived lag.</span>
+
+
+
+</div>
+
+<div>
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="color: #800000; font-family: 'Verdana','sans-serif';"># RewriteRule And RewriteCond</span></b>
+
+
+
+</div>
+
+<div>
+
+
+
+<span style="font-family: 'Verdana','sans-serif';">The order of rules in the ruleset is important because the rewrite engine processes them in a particular order, as follows: </span>
+
+
+
+</div>
+
+<div>
+
+
+
+<span style="font-family: 'Verdana','sans-serif';">The rewrite engine loops through the rulesets (each ruleset being made up of RewriteRule directives, with or without RewriteConds), rule by rule. When a particular rule is matched, mod_rewrite also checks the corresponding conditions (RewriteCond directives). For historical reasons the conditions are given first, making the control flow a little bit long-winded.</span>
+
+
+
+</div>
+
+<div>
+
+
+
+<span style="font-family: 'Verdana','sans-serif';">First the URL is matched against the Pattern of a rule. If it does not match, mod_rewrite immediately stops processing that rule, and goes on to the next rule. If the Pattern matches, mod_rewrite checks for rule conditions. If none are present, the URL will be replaced with a new string, constructed from the Substitution string, and mod_rewrite goes on to the next rule.</span>
+
+
+
+</div>
+
+<div>
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="text-decoration: underline;"><span style="font-family: 'Verdana','sans-serif';">RewriteRule:</span></span></b><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"></b><span style="font-family: 'Verdana','sans-serif';">Defines rules for the rewriting engine.</span>
+
+
+
+</div>
+
+<div>
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="text-decoration: underline;"><span style="font-family: 'Verdana','sans-serif';">RewriteCond:</span></span></b><b data-blogger-escaped-style="mso-bidi-font-weight: normal;"></b><span style="font-family: 'Verdana','sans-serif';">Defines a condition under which rewriting will take place.</span>
+
+
+
+</div>
+
+<div>
+
+
+
+<span style="font-family: 'Verdana','sans-serif';">The RewriteCond directive defines a rule condition. One or more RewriteCond can precede a RewriteRule directive.</span>
+
+
+
+</div>
+
+<div>
+
+
+
+<b data-blogger-escaped-style="mso-bidi-font-weight: normal;"><span style="text-decoration: underline;"><span style="font-family: 'Verdana','sans-serif';">Example:</span></span></b>
+
+
+
+</div>
+
+<div>
+
+
+
+<span style="font-family: 'Verdana','sans-serif';">To rewrite the Homepage of a site according to the "User-Agent" header of the request, you can use the following: </span>
+
+
+
+</div>
+
+<pre>RewriteCondÂ  %{HTTP_USER_AGENT}Â  ^Mozilla
+
+RewriteRuleÂ  ^/$Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â  /homepage.max.htmlÂ  [L]
+
+RewriteCondÂ  %{HTTP_USER_AGENT}Â  ^Lynx
+
+RewriteRuleÂ  ^/$Â Â Â Â Â Â Â Â Â Â Â Â Â  Â Â Â /homepage.min.htmlÂ  [L]
+
+RewriteRuleÂ  ^/$Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â Â  /homepage.std.htmlÂ  [L]</pre>
+
+&nbsp;
+
+
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

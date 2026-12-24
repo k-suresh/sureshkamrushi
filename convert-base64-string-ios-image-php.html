@@ -1,0 +1,107 @@
+---
+permalink: /convert-base64-string-ios-image-php/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Today IÂ learn how you can storeÂ images in folder, posted using IOS or Android application to PHP server. APP need to registered a user and I am able to get and insert all user data pass usingÂ JSONÂ format except profile...">
+<title>How to convert Base64 string from IOS to image in PHP &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2016</span>
+<h1 class="dh" id="page-title">How to convert Base64 string from IOS to image in PHP</h1>
+<p class="dek">Today IÂ learn how you can storeÂ images in folder, posted using IOS or Android application to PHP server. APP need to registered a user and I am able to get and insert all user data pass usingÂ JSONÂ format except profile...</p>
+<time class="post-date" datetime="2016-03-31">March 31, 2016</time>
+</section>
+<article class="article">
+<p style="text-align: justify;">Today IÂ learn how you can storeÂ images in folder, posted using IOS or Android application to PHP server.
+
+APP need to registered a user and I am able to get and insert all user data pass usingÂ JSONÂ format except profile image. APPÂ sending image data as string encoding in base 64 which is looking something like below:</p>
+
+
+
+
+
+[caption id="attachment_1123" align="alignnone" width="300"]<a href="http://sforsuresh.in/wp-content/uploads/2016/03/image_from_IOS1.png" target="_blank" rel="noopener noreferrer"><img class="size-medium wp-image-1123" src="http://sforsuresh.in/wp-content/uploads/2016/03/image_from_IOS1-300x250.png" alt="Binary data of image" width="300" height="250" /></a> Binary data of image[/caption]
+
+
+
+APP converted image toÂ stringÂ and than encode it into base64 and than sendÂ it to the server using RESTFul api.
+
+I need to store imageÂ in folder and image name in database table. i cant do this if i am getting image as string, so after googling i got PHPÂ function "<a title="imagecreatefromstring" href="http://php.net/imagecreatefromstring" target="_blank" rel="noopener noreferrer">imagecreatefromstring()</a>" which will convert the string to resource and than using "<a title="imagepng()" href="http://php.net/imagepng" target="_blank" rel="noopener noreferrer">imagepng()</a>" function we can save the image as PNGÂ to our web server and insert the file name to table.
+
+
+
+Below I am sharing workingÂ code of image conversion from string:
+
+<pre>$data = base64_decode($userObj-&gt;image);
+
+$im = imagecreatefromstring($data);
+
+if ($im !== false)
+
+{
+
+    $fileName = date('Ymdhis') .".png";
+
+    $resp = imagepng($im, $_SERVER['DOCUMENT_ROOT'].'/citest/assets/uploads/'.$fileName);
+
+    imagedestroy($im);
+
+} else {
+
+    echo 'An error occurred.';
+
+}
+
+</pre>
+
+
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

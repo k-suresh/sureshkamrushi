@@ -1,0 +1,95 @@
+---
+permalink: /iis-and-wamp-servers-on-the-same-system/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Here I am showing how you can configure IIS and WAMP server at the same time in Windows 10/8. WAMP you can download and install from HERE . IIS is preinstall in Windows 8 and 10, you need to enable it. You can refer to my step...">
+<title>Having IIS and WAMP servers on the same system &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2017</span>
+<h1 class="dh" id="page-title">Having IIS and WAMP servers on the same system</h1>
+<p class="dek">Here I am showing how you can configure IIS and WAMP server at the same time in Windows 10/8. WAMP you can download and install from HERE . IIS is preinstall in Windows 8 and 10, you need to enable it. You can refer to my step...</p>
+<time class="post-date" datetime="2017-11-21">November 21, 2017</time>
+</section>
+<article class="article">
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+</head>
+
+<body>
+
+<p>Here I am showing how you can configure IIS and WAMP server at the same time in Windows 10/8. WAMP you can download and install from <a href="http://www.wampserver.com/en/" target="_blank" rel="noopener noreferrer">HERE</a>. IIS is preinstall in Windows 8 and 10, you need to enable it. You can refer to my step by step blog&nbsp; "<a href="http://sforsuresh.in/enable-iis-internet-information-services-server-windows-10/" target="_blank" rel="noopener noreferrer">Enable IIS (Internet Information Services) Server on windows 10</a>" to enable it windows system.</p>
+
+<p>You can not run both services at a time as they are using the same port. So keep it simple you just need to change port for Apache or IIS. If you want to change IIS port you can refer <a href="http://sforsuresh.in/change-iis-port-windows/" target="_blank" rel="noopener noreferrer">HERE</a>.</p>
+
+<p>Follow below steps to change Apache port:</p>
+
+<p><strong>1)</strong> Open "httpd.conf" file located in folder "C:\wamp64\bin\apache\apache2.4.23\conf". You can also open file directly from system try if your wamp is running like below: <a href="http://sforsuresh.in/wp-content/uploads/2017/11/apache_httpd.conf_wamp.png" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-1732" src="http://sforsuresh.in/wp-content/uploads/2017/11/apache_httpd.conf_wamp-300x274.png" alt="apache_httpd.conf_wamp" width="300" height="274" /></a></p>
+
+<p><strong>2)</strong> Search for "listen" text in file and update the default port 80 to 8080.</p>
+
+<p><a href="http://sforsuresh.in/wp-content/uploads/2017/11/wamp_httpd_config-2.png" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-1733" src="http://sforsuresh.in/wp-content/uploads/2017/11/wamp_httpd_config-2-300x188.png" alt="wamp_httpd_config" width="300" height="188" /></a></p>
+
+<p><strong>3)</strong> Now Restart the WAMP server to make new port number effective.</p>
+
+<p><strong>4)</strong> Open the browser with url "<strong>http://localhost:8080/</strong>" wamp will show home page.</p>
+
+<p>Now Both server will work simultaneously. If you wish to change IIS server port you can also do that. Reffer to my blog <a href="http://sforsuresh.in/change-iis-port-windows/" target="_blank" rel="noopener noreferrer">HERE.</a></p>
+
+</body>
+
+</html>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

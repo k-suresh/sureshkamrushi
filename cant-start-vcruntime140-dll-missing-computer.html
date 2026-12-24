@@ -1,0 +1,101 @@
+---
+permalink: /cant-start-vcruntime140-dll-missing-computer/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="After completing installation of WAMP server on my windows 7 system, if try to run it, wamp throws error like: &quot;The program can&#x27;t start because VCRUNTIME140.dll is missing from your computer. Try reinstalling the program to...">
+<title>Can&#x27;t start because vcruntime140.dll is missing from your computer &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2017</span>
+<h1 class="dh" id="page-title">Can&#x27;t start because vcruntime140.dll is missing from your computer</h1>
+<p class="dek">After completing installation of WAMP server on my windows 7 system, if try to run it, wamp throws error like: &quot;The program can&#x27;t start because VCRUNTIME140.dll is missing from your computer. Try reinstalling the program to...</p>
+<time class="post-date" datetime="2017-12-29">December 29, 2017</time>
+</section>
+<article class="article">
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+</head>
+
+<body>
+
+<p>After completing installation of WAMP server on my windows 7 system, if try to run it, wamp throws error like:</p>
+
+<p><strong>"The program can't start because VCRUNTIME140.dll is missing from your computer. Try reinstalling the program to fix the problem."</strong></p>
+
+<p><a href="http://sforsuresh.in/wp-content/uploads/2017/12/wamp-error.png" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-1794" src="http://sforsuresh.in/wp-content/uploads/2017/12/wamp-error-300x106.png" alt="wamp error" width="300" height="106" /></a></p>
+
+<p>WAMP will give proper instruction while installation process that system should be updated with below mention packages and addition to this if you have Skype installed in your PC you should close it. Skype share the same port as WAMP and will generate port issue. You can change skype port easily a detail blog <strong><a href="http://sforsuresh.in/wamp-server-port-conflict-with-skype/" target="_blank" rel="noopener noreferrer">HERE</a></strong>.</p>
+
+<p><a href="http://sforsuresh.in/wp-content/uploads/2017/12/WAMP-requirment.png" target="_blank" rel="noopener noreferrer"><img class="alignnone size-medium wp-image-1844" src="http://sforsuresh.in/wp-content/uploads/2017/12/WAMP-requirment-300x233.png" alt="WAMP requirment" width="300" height="233" /></a></p>
+
+<p>So before you install WAMP you need to have VC9, VC10, VC11, VC13 and VC14 packages with updated version, else it wont work on your windows system and generate error.</p>
+
+<p>You can install all above packages from below links:</p>
+
+<p><strong>VC9 Packages</strong> (Visual C++ 2008 SP1) (<a href="https://www.microsoft.com/en-us/download/details.aspx?id=5582" target="_blank" rel="noopener noreferrer">x86</a>) &amp; (<a href="https://www.microsoft.com/en-us/download/details.aspx?id=2092" target="_blank" rel="noopener noreferrer">x64</a>)</p>
+
+<p><strong>VC10 Packages</strong> (Visual C++ 2010 SP1) (<a href="https://www.microsoft.com/en-us/download/details.aspx?id=8328" target="_blank" rel="noopener noreferrer">x86</a>) &amp; (<a href="https://www.microsoft.com/en-us/download/details.aspx?id=13523" target="_blank" rel="noopener noreferrer">x64</a></p>
+
+<p><strong>VC11 Packages</strong> (Visual C++ 2012 Update 4) (<a href="http://www.microsoft.com/en-us/download/details.aspx?id=30679" target="_blank" rel="noopener noreferrer">x86</a>) &amp; (<a href="http://www.microsoft.com/en-us/download/details.aspx?id=30679" target="_blank" rel="noopener noreferrer">x64</a>) both are on same link.</p>
+
+<p><strong>VC13 Packages</strong> (Visual C++ 2013) (<a href="https://www.microsoft.com/en-in/download/details.aspx?id=40784" target="_blank" rel="noopener noreferrer">x86</a>) &amp; (<a href="https://www.microsoft.com/en-in/download/details.aspx?id=40784" target="_blank" rel="noopener noreferrer">x64</a>) both are on same link.</p>
+
+<p><strong>VC14 Packages</strong> (Visual C++ 2015) (<a href="https://www.microsoft.com/en-us/download/details.aspx?id=52685" target="_blank" rel="noopener noreferrer">x86</a>) &amp; (<a href="https://www.microsoft.com/en-us/download/details.aspx?id=52685" target="_blank" rel="noopener noreferrer">x64</a>) both are on same link.</p>
+
+</body>
+
+</html>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>

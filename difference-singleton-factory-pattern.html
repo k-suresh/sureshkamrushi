@@ -1,0 +1,277 @@
+---
+permalink: /difference-singleton-factory-pattern/
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="/sk.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="##Singleton The single pattern is an often used pattern in many applications when only a single instance of a resource is required. The most obvious type of resource for PHP web pages is a database connection, although other...">
+<title>Difference between singleton and factory pattern &ndash; Suresh Kamrushi</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FAF9FF;color:#1B1340;font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:inherit}
+.page{max-width:1000px;margin:0 auto;padding:24px}
+.dh{font-family:'Bricolage Grotesque','IBM Plex Sans',sans-serif;line-height:1.12;letter-spacing:-.02em;color:#1B1340}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border:2px solid #1B1340;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.primary{border-color:#4F46E5;background:#4F46E5;color:#fff}
+.header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.hero{margin-top:15px;padding:52px;border-radius:30px;background:#E8E6FF}
+.eyebrow{display:inline-block;padding:3px 11px;border:1px solid rgba(27,19,64,.14);border-radius:999px;background:#fff;font-size:13px;font-weight:600}
+h1{margin:20px 0;font-size:clamp(40px,7vw,62px);font-weight:800}
+.dek{max-width:700px;margin:0;color:#3A3560;font-size:19px}
+.post-date{display:block;margin-top:14px;color:#6B6688;font-size:14px}
+.article{padding:38px 8px}
+.article p{margin:12px 0;text-align:justify;color:#3A3560}
+.article img{max-width:100%;height:auto}
+.article pre{overflow-x:auto;margin:18px 0;padding:18px 20px;border-radius:14px;background:#1B1340;color:#fff;font:14px/1.65 Consolas,'Courier New',monospace;white-space:pre}
+.article table{max-width:100%;overflow-x:auto;display:block}
+.footer{margin:28px 0 12px;color:#4B4770;font-size:14px}
+@media(max-width:640px){.page{padding:18px}.hero{margin-top:36px;padding:34px 24px}.article{padding:28px 2px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HHPF1EXG7X');
+</script>
+</head>
+<body>
+<main class="page">
+<header class="header">
+<a href="/" aria-label="Suresh Kamrushi home" target="_blank" rel="noopener noreferrer"><img class="header-logo" style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png" alt="Suresh Kamrushi"></a>
+<nav class="nav" aria-label="Main navigation">
+<a class="btn" href="/" target="_blank" rel="noopener noreferrer">Home</a>
+<a class="btn primary" href="/about" target="_blank" rel="noopener noreferrer">About</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="page-title">
+<span class="eyebrow">From the archives &middot; 2017</span>
+<h1 class="dh" id="page-title">Difference between singleton and factory pattern</h1>
+<p class="dek">##Singleton The single pattern is an often used pattern in many applications when only a single instance of a resource is required. The most obvious type of resource for PHP web pages is a database connection, although other...</p>
+<time class="post-date" datetime="2017-09-02">September 02, 2017</time>
+</section>
+<article class="article">
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+</head>
+
+<body>
+
+<p><strong>##Singleton</strong></p>
+
+<p>The single pattern is an often used pattern in many applications when only a single instance of a resource is required. The most obvious type of resource for PHP web pages is a database connection, although other resource types can be used. When fetching of dynamically creating a web page several database calls may need to be made. If a single instance of the resource could be used, rather than creating several connections, the overhead is minimized. The single instance in this case, is created by the singleton pattern.</p>
+
+<pre class="lang-php prettyprint-override"><code>&lt;?php
+
+class&nbsp;db {
+
+    /***&nbsp;Declare&nbsp;instance&nbsp;***/
+
+    private&nbsp;static&nbsp;$instance&nbsp;=&nbsp;NULL;
+
+
+
+    /**
+
+     *&nbsp;the&nbsp;constructor&nbsp;is&nbsp;set&nbsp;to&nbsp;private&nbsp;so
+
+     *&nbsp;so&nbsp;nobody&nbsp;can&nbsp;create&nbsp;a&nbsp;new&nbsp;instance&nbsp;using&nbsp;new
+
+     */
+
+    private&nbsp;function&nbsp;__construct()&nbsp;{
+
+        /***&nbsp;maybe&nbsp;set&nbsp;the&nbsp;db&nbsp;name&nbsp;here&nbsp;later&nbsp;***/
+
+    }
+
+
+
+    /**
+
+     *&nbsp;Return&nbsp;DB&nbsp;instance&nbsp;or&nbsp;create&nbsp;intitial&nbsp;connection
+
+     * &nbsp;@return&nbsp;object&nbsp;(PDO)
+
+     *&nbsp;@access&nbsp;public
+
+     */
+
+    public&nbsp;static&nbsp;function&nbsp;getInstance()&nbsp;{
+
+        if&nbsp;(!self::$instance) {
+
+            self::$instance&nbsp;=&nbsp;new&nbsp;PDO("mysql:host='localhost';dbname='animals'",&nbsp;'username',&nbsp;'password');
+
+            self::$instance-&gt;setAttribute(PDO::ATTR_ERRMODE,&nbsp;PDO::ERRMODE_EXCEPTION);
+
+        }
+
+        return&nbsp;self::$instance;
+
+    }
+
+    /**
+
+     *&nbsp;Like&nbsp;the&nbsp;constructor,&nbsp;we&nbsp;make&nbsp;__clone&nbsp;private
+
+     *&nbsp;so&nbsp;nobody&nbsp;can&nbsp;clone&nbsp;the&nbsp;instance
+
+     */
+
+    private&nbsp;function&nbsp;__clone() {
+
+
+
+    }
+
+}&nbsp;/***&nbsp;end&nbsp;of&nbsp;class&nbsp;***/
+
+?&gt;</code></pre>
+
+<p>Lets look at what has happened in the singleton class above. A variable name `$instance` is created and made `private`, this ensures nobody and try to access it directly. Similarly, the constructor and __clone methods have been made private to prevent cloning of the class, or of somebody trying to instantiate an instance of it. The class has a single method for providing a resource, the `getInstance()` method.</p>
+
+<p>The `getInstance()` method checks that an instance does not already exist. If no instance exists a new instance of the PDO class is created and assigned to the `$instance` variable. If an existing instance is available, the `getInstance()` method returns this. The result is that the returned value is always the same instance, and no new resource, or overhead, is required.</p>
+
+<p>Here is a small demonstration of how this might be used in an application.</p>
+
+<pre class="lang-php prettyprint-override"><code>&lt;?php
+
+try {
+
+    /***&nbsp;query&nbsp;the&nbsp;database&nbsp;***/
+
+&nbsp;&nbsp;&nbsp;&nbsp;$result&nbsp;=&nbsp;DB::getInstance()-&gt;query("SELECT&nbsp;animal_type,&nbsp;animal_name&nbsp;FROM&nbsp;animals");
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;/***&nbsp;loop&nbsp;over&nbsp;the&nbsp;results&nbsp;***/
+
+&nbsp;&nbsp;&nbsp;&nbsp;foreach ($result&nbsp;as&nbsp;$row) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;    print&nbsp;$row['animal_type']&nbsp;.'&nbsp;-&nbsp;'.&nbsp;$row['animal_name']&nbsp;.&nbsp;'&lt;br&nbsp;/&gt;';
+
+&nbsp;&nbsp;&nbsp; }
+
+} catch (PDOException&nbsp;$e) {
+
+    echo&nbsp;$e-&gt;getMessage();
+
+}
+
+?&gt;</code></pre>
+
+<p><strong>##Factory</strong></p>
+
+<p>The factory pattern is a class that creates objects for you, rather than you needing to use the new keyword to create one yourself. The factory is, as the name suggests, a factory for creating objects. Why do we need this? Lets consider an application that uses an `ini` file for configuration option. Then the application is changed to gain the configuration options from a database. The rest of the application falls apart like a house of cards as the base is removed.<br />This &ldquo;*tight coupling*&rdquo; of objects, where each object relies heavily on another, creates problems in larger applications. A system is needed where objects can reference each other, but are not inter dependent.<br />In our example of the configuration file becoming a database, if other classes were dependent on the class that read from the `ini` file, and this was suddenly tasked to the database class problems occur.<br />By using the factory design pattern, if you change the type of object from the `ini` reader class to the database class you only need to change the factory. Any other code that uses the factory will be updated automatically.</p>
+
+<pre class="lang-php prettyprint-override"><code>&lt;?php
+
+/**
+
+&nbsp;*&nbsp;@config&nbsp;interface
+
+&nbsp;*/
+
+interface&nbsp;Config {
+
+    function&nbsp;getName();
+
+}
+
+
+
+/**
+
+&nbsp;*&nbsp;@config&nbsp;class
+
+&nbsp;*/
+
+class&nbsp;userConfig&nbsp;implements&nbsp;Config {
+
+    /*
+
+    &nbsp;*&nbsp;@username
+
+   &nbsp;&nbsp;*/
+
+   &nbsp;&nbsp;public&nbsp;$user_id;
+
+
+
+   &nbsp;&nbsp;/***&nbsp;contructor&nbsp;is&nbsp;empty&nbsp;***/
+
+&nbsp;   &nbsp;public&nbsp;function&nbsp;__construct($id) {
+
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$this-&gt;user_id&nbsp;=&nbsp;$id;
+
+   &nbsp;&nbsp;}
+
+
+
+   &nbsp;&nbsp;public&nbsp;static&nbsp;function&nbsp;Load($id)&nbsp;{
+
+   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return&nbsp;new&nbsp;userConfig($id);
+
+   &nbsp;&nbsp;}
+
+
+
+   &nbsp;&nbsp;public&nbsp;function&nbsp;getName() {
+
+&nbsp;   &nbsp;    try {
+
+&nbsp;&nbsp;&nbsp;   &nbsp;&nbsp;&nbsp;    /***&nbsp;query&nbsp;the&nbsp;database&nbsp;***/
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    &nbsp;$sql&nbsp;=&nbsp;"SELECT&nbsp;username&nbsp;FROM&nbsp;user_table&nbsp;WHERE&nbsp;user_id=:user_id";
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    &nbsp;$db&nbsp;=&nbsp;db::getInstance();
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    &nbsp;$stmt&nbsp;=&nbsp;$db-&gt;prepare($sql)
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;    &nbsp;$stmt-&gt;bindParam(':user_id',&nbsp;$this-&gt;user_id,&nbsp;PDO::PARAM_INT);
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;   &nbsp;return&nbsp;$stmt-&gt;fetch(PDO::FETCH_COLUMN);&nbsp;&nbsp;&nbsp;&nbsp;
+
+&nbsp;&nbsp;&nbsp;   &nbsp;&nbsp;} catch (PDOException&nbsp;$e) {
+
+&nbsp;&nbsp;&nbsp;&nbsp;     &nbsp;  /***&nbsp;handle&nbsp;exception&nbsp;here&nbsp;***/
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;   &nbsp;&nbsp;&nbsp;return&nbsp;false;
+
+&nbsp;&nbsp;&nbsp;   &nbsp;&nbsp;}
+
+  &nbsp; }
+
+}&nbsp;/***&nbsp;end&nbsp;of&nbsp;class&nbsp;***/
+
+
+
+/***&nbsp;returns&nbsp;instance&nbsp;of&nbsp;config&nbsp;***/
+
+$conf&nbsp;=&nbsp;userConfig::Load(&nbsp;1&nbsp;);
+
+echo&nbsp;$conf-&gt;getName();
+
+?&gt; </code></pre>
+
+<p>This might seem a little excessive code for simply retrieving a username. But in large-scale application where a change from file based to database retrieval is made, the results could be catastrophic. Here its is simply a matter of changing the the `getName()` method retrieves the name, and the returned object is the same, thus allowing other parts of the application that require the username, eg: a login for a cart, to continue as they did previously.</p>
+
+</body>
+
+</html>
+</article>
+<footer class="footer">&copy; 2026 Suresh Kamrushi</footer>
+</main>
+</body>
+</html>
