@@ -1,0 +1,277 @@
+---
+permalink: /how-to-hide-long-directory-paths-in-the-vs-code-terminal/
+---
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="icon" type="image/png" href="/sk.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Shorten or hide long directory paths in the VS Code terminal by customizing PowerShell, Zsh, or Bash prompts, and learn how to hide Code Runner messages.">
+    <title>How to Hide Long Directory Paths in the VS Code Terminal – Suresh Kamrushi</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #FAF9FF;
+            color: #1B1340;
+            font-family: 'IBM Plex Sans', system-ui, sans-serif;
+            font-size: 17px;
+            line-height: 1.7
+        }
+
+        a {
+            color: inherit
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 24px
+        }
+
+        .dh {
+            font-family: 'Bricolage Grotesque', 'IBM Plex Sans', sans-serif;
+            line-height: 1.12;
+            letter-spacing: -.02em;
+            color: #1B1340
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 10px 20px;
+            border: 2px solid #1B1340;
+            border-radius: 999px;
+            font-weight: 600;
+            text-decoration: none
+        }
+
+        .btn.primary {
+            border-color: #4F46E5;
+            background: #4F46E5;
+            color: #fff
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .hero {
+            margin-top: 15px;
+            padding: 52px;
+            border-radius: 30px;
+            background: #E8E6FF
+        }
+
+        .eyebrow {
+            display: inline-block;
+            padding: 3px 11px;
+            border: 1px solid rgba(27, 19, 64, .14);
+            border-radius: 999px;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        h1 {
+            margin: 20px 0;
+            font-size: clamp(40px, 7vw, 62px);
+            font-weight: 800
+        }
+
+        .dek {
+            max-width: 700px;
+            margin: 0;
+            color: #3A3560;
+            font-size: 19px
+        }
+
+        .post-date {
+            display: block;
+            margin-top: 14px;
+            color: #6B6688;
+            font-size: 14px
+        }
+
+        .article {
+            padding: 38px 8px
+        }
+
+        .article h2 {
+            margin: 42px 0 12px;
+            font-size: 32px
+        }
+
+        .article p {
+            margin: 12px 0;
+            color: #3A3560
+        }
+
+        .article ol,
+        .article ul {
+            padding-left: 26px;
+            color: #3A3560
+        }
+
+        .article li {
+            margin: 8px 0
+        }
+
+        pre {
+            overflow-x: auto;
+            margin: 16px 0;
+            padding: 18px 20px;
+            border-radius: 12px;
+            background: #1B1340;
+            color: #fff;
+            font-size: 15px;
+            line-height: 1.55
+        }
+
+        code {
+            font-family: Consolas, 'Courier New', monospace
+        }
+
+        .callout {
+            margin: 24px 0;
+            padding: 20px 24px;
+            border-radius: 16px;
+            background: #DDF3EF;
+            color: #1B1340
+        }
+
+        .footer {
+            margin: 28px 0 12px;
+            color: #4B4770;
+            font-size: 14px
+        }
+
+        @media(max-width:640px) {
+            .page {
+                padding: 18px
+            }
+
+            .hero {
+                margin-top: 36px;
+                padding: 34px 24px
+            }
+
+            .article {
+                padding: 28px 2px
+            }
+
+            .article h2 {
+                font-size: 28px
+            }
+        }
+    </style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHPF1EXG7X"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-HHPF1EXG7X');
+    </script>
+</head>
+
+<body>
+    <main class="page">
+        <header class="header">
+            <a href="/" aria-label="Suresh Kamrushi home">
+                <img style="display:block;width:175px;max-width:100%;height:auto" src="/Suresh-Kamrushi-Logo.png"
+                    alt="Suresh Kamrushi">
+            </a>
+            <nav class="nav" aria-label="Main navigation">
+                <a class="btn" href="/">Home</a>
+                <a class="btn primary" href="/about">About</a>
+            </nav>
+        </header>
+
+        <section class="hero" aria-labelledby="page-title">
+            <span class="eyebrow">Practical guide · VS Code</span>
+            <h1 class="dh" id="page-title">How to Hide Long Directory Paths in the VS Code Terminal</h1>
+            <p class="dek">Shorten your terminal prompt by showing only the current folder—or hide the directory path entirely—with a small shell profile change.</p>
+            <time class="post-date" datetime="2026-12-02">December 02, 2026</time>
+        </section>
+
+        <article class="article">
+            <p>If you work inside deeply nested project folders, the VS Code integrated terminal can quickly become cluttered. A prompt such as <code>C:\Users\YourName\Documents\Projects\ClientApp\src\components&gt;</code> takes up valuable space before you even type a command.</p>
+            <p>Because the integrated terminal displays your system shell, you can clean up the prompt by changing that shell’s profile. The change applies to new terminals in VS Code and usually to other terminals that use the same profile.</p>
+
+            <h2 class="dh">Method 1: Customize your shell prompt</h2>
+            <p>Choose the instructions for the shell you use. Showing only the current folder name is useful when you still want a hint about where you are; the alternate PowerShell prompt hides the path completely.</p>
+
+            <h2 class="dh">PowerShell (Windows)</h2>
+            <p>Open your PowerShell profile from the VS Code terminal:</p>
+            <pre><code>code $PROFILE</code></pre>
+            <p>If the profile file does not exist yet, create it and then open it:</p>
+            <pre><code>New-Item -Path $PROFILE -Type File -Force
+code $PROFILE</code></pre>
+            <p>Add one of these prompt functions to the profile.</p>
+            <p><strong>Show only the current folder name:</strong></p>
+            <pre><code>function prompt { "$(Split-Path -Leaf -Path (Get-Location))&gt; " }</code></pre>
+            <p><strong>Hide the directory path completely:</strong></p>
+            <pre><code>function prompt { "PS&gt; " }</code></pre>
+            <p>Save the profile, close the current terminal with its trash-can icon, and open a new terminal to apply the change.</p>
+
+            <h2 class="dh">Zsh (macOS)</h2>
+            <p>Open your Zsh configuration file:</p>
+            <pre><code>code ~/.zshrc</code></pre>
+            <p>Add this line to show just the current folder name, then save the file:</p>
+            <pre><code>PROMPT='%1~ %# '</code></pre>
+            <p>Reload the configuration in the terminal:</p>
+            <pre><code>source ~/.zshrc</code></pre>
+
+            <h2 class="dh">Bash or Git Bash</h2>
+            <p>Open your Bash configuration file:</p>
+            <pre><code>code ~/.bashrc</code></pre>
+            <p>Add this line to show only the current folder name:</p>
+            <pre><code>PS1='\W \$ '</code></pre>
+            <p>Save the file and reload it:</p>
+            <pre><code>source ~/.bashrc</code></pre>
+
+            <h2 class="dh">Method 2: Hide Code Runner paths</h2>
+            <p>If the idle prompt looks fine but long paths appear when you run code, the Code Runner extension may be printing execution messages. Open VS Code Settings with <kbd>Ctrl</kbd>+<kbd>,</kbd> on Windows or Linux, or <kbd>Cmd</kbd>+<kbd>,</kbd> on macOS, then search for “Code Runner.”</p>
+            <ul>
+                <li>Turn off <strong>Code-runner: Show Execution Message</strong> to hide the <code>[Running]</code> and <code>[Done]</code> messages, which can include file paths.</li>
+                <li>Turn on <strong>Code-runner: Clear Previous Output</strong> to clear prior output before each run.</li>
+            </ul>
+            <p>If you run scripts in the terminal and want to clear it before each run, you can add a clear command to the relevant executor in <code>settings.json</code>. For example:</p>
+            <pre><code>"code-runner.executorMap": {
+    "python": "cls &amp;&amp; python -u",
+    "csharp": "cls &amp;&amp; dotnet run",
+    "javascript": "cls &amp;&amp; node"
+}</code></pre>
+            <p>Use a command appropriate for the shell and operating system you run the code in; <code>cls</code> is for Windows terminals, while <code>clear</code> is commonly used on macOS and Linux.</p>
+
+            <h2 class="dh">Wrapping up</h2>
+            <div class="callout">
+                <p>A shorter prompt keeps more room available for commands and output. Customize your shell profile to show the current folder or a minimal prompt, and adjust Code Runner’s messages separately if they are what is filling your terminal.</p>
+            </div>
+        </article>
+
+        <footer class="footer">© 2026 Suresh Kamrushi</footer>
+    </main>
+</body>
+
+</html>
